@@ -1,0 +1,30 @@
+{
+  "reps": 23,
+  "subsample_reps": 20,
+  "subsample_frac": 0.8,
+  "alt_seed_reps": 3,
+  "mean_dev_ipw_by_policy": {
+    "no_email": 0.6092844450700957,
+    "mens_all": 1.3144206224311215,
+    "womens_all": 1.1524650126965459,
+    "best_uniform": 1.3144206224311215,
+    "business_rule": 0.9409829326606457,
+    "t_learner": 1.545486320313621,
+    "x_learner": 1.5692136111937487
+  },
+  "share_reps_learner_beats_uniform": 1.0,
+  "most_common_best_policy": [
+    [
+      "x_learner",
+      14
+    ],
+    [
+      "t_learner",
+      9
+    ]
+  ],
+  "mean_top_overlap_jaccard": 0.31802160783395245,
+  "min_top_overlap_jaccard": 0.19572528211643375,
+  "segment_rank_stability_mean_spearman": 0.858766233766234,
+  "note": "Development-only stability; no model or policy is reselected from these results (plan \u00a712/\u00a719). The freeze manifest configuration proceeds to evaluation unchanged."
+}

@@ -1,0 +1,4 @@
+outcome,role,unit,mde_native,mde_per_1000,practical_threshold_native
+spend,primary,"dollars per customer (also per 1,000 customers)",0.3145420755102081,314.54207551020806,1.0
+visit,key_secondary,"percentage points (also per 1,000 customers)",0.008361539429547775,8.361539429547776,0.01
+conversion,secondary,"percentage points (also per 1,000 customers)",0.002048069804192255,2.048069804192255,0.005

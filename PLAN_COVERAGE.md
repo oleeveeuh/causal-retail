@@ -58,4 +58,24 @@ week, explicitly not started).
 | Traceability + confirmatory/exploratory labels | PLAN_COVERAGE, report §status markers, AMENDMENTS | — | — | done |
 | Boundaries: no uplift learners, no evaluation-set inspection, primary outcome unchanged, no post-hoc models | evaluation split untouched (code never reads `split == 'evaluation'` in week2) | split tests + full-suite green | — | done |
 
-## Week 3 — heterogeneity, policy learning, decision: planned, not started
+## Week 3 — heterogeneity, policy learning, business decision, final audit
+
+| Requirement | Code | Tests | Artifacts | Status |
+|---|---|---|---|---|
+| Prespecified heterogeneity: interaction models, omnibus tests, segment effects, multiplicity control, uncertainty over rankings | `src/hillstrom/heterogeneity.py` (6 moderators, HC1, Holm across moderators) | smoke-tested on synthetic + full-suite; `tests/test_diagnostics.py` covers primitives | `results/week3/heterogeneity.json`, report §5 | done (no spend heterogeneity; visit heterogeneity real) |
+| Cross-fitting infrastructure: fixed arm-stratified folds, identical across models, OOF nuisances, no leakage, deterministic, coverage/overlap tests | `src/hillstrom/crossfit.py` | `tests/test_crossfit.py` (determinism, per-arm balance, index-based OOF no-leakage contract) | fold coverage in `evaluation.json` | done |
+| Candidate models: T-learner, X-learner (causal forest optional — skipped, documented) | `src/hillstrom/learners.py` (fixed GBM budget, no search) | `tests/test_learners.py` (heterogeneous-effect recovery, dispatch) | freeze manifest `causal_forest.reason` | done |
+| Executable policies 1–7 under capacity (top 15.625%, rest no email), frozen before evaluation | `src/hillstrom/policies.py` | `tests/test_policies.py` (exact capacity, negative-uplift exclusion, business-rule conditions, determinism) | `results/week3/freeze_manifest.json` (code hashes, seeds, hyperparams) | done |
+| Held-out OPE: IPW + DR/AIPW, known propensities, stratified bootstrap | `src/hillstrom/ope.py`, `week3.evaluate_policies` | `tests/test_ope.py` (unbiasedness on synthetic RCT, ESS, allocation) | `results/week3/evaluation.json`, report §6 | done |
+| Reports: value/customer, incremental per 1,000, conversions per 1,000, CIs, ESS, allocation, capacity utilization; vs best uniform (not only no-email) | same | same | policy comparison figure, `policy_comparison.csv` extract | done |
+| Uplift diagnostics: Qini, AUUC, uplift-at-k, calibration by band, monotonicity, tail stability; secondary only | `src/hillstrom/uplift_diag.py` | `tests/test_uplift_diag.py` (curve endpoints, Qini signal/noise, calibration monotonicity) | `evaluation.json.uplift_diagnostics`, calibration figure | done (poor calibration → gate) |
+| Stability: repeated dev subsampling, policy ranking, selected-customer overlap, segment rankings, alt dev-split seeds, simple vs complex | `week3.dev_stability` | full-suite; results recorded, never used for reselection | `results/week3/stability.json`, report §6 | done (Jaccard 0.32; dev optimism documented) |
+| Personalization gate per plan §19, verbatim; refusal reported | `week3.personalization_gate`, `week3.GATE` thresholds | `tests/test_week3_gate.py` (7 criteria pass/fail paths incl. cost veto) | `results/week3/gate.json`, report §8 | done — **FAIL → refusal** |
+| Cost/margin sensitivity: grid, break-evens, preferred policy by scenario, uncertainty effect | `week3.cost_sensitivity` | `test_break_even_arithmetic` | `results/week3/cost_sensitivity.json`, report §9, `cost_sensitivity.csv` | done |
+| Final decision memo (product-facing, decision first) | — | — | `reports/final_decision_memo.md` | done |
+| Tableau-ready extracts: 7 contract-checked aggregates + data dictionary (in data/README) + manifest + checksums, no customer-level fields | `src/hillstrom/tableau_extract.py` | `tests/test_extract_contract.py` (schemas, banned columns, manifest-vs-disk) | `results/week3/extracts/` (7 CSVs + manifest.json) | done |
+| Final technical report: design→decision with confirmatory/exploratory separation | — | — | `reports/week3_final_technical_report.md` | done |
+| Reproducibility + final audit: clean-room rerun, fixed seeds, locked deps, deterministic splits, no leakage, tests green, metrics regenerate, README matches evidence | `Makefile` chain; clean-room rerun executed before final commit | 140 tests; ruff; mypy | audit notes in final completion report | done |
+| PLAN_COVERAGE complete (code/test/result/report/status per plan section) | this file | — | — | done |
+| Portfolio + résumé summary (verified metrics only) | — | — | `reports/portfolio_summary.md` | done |
+| Boundaries: no evaluation peeking before freeze, no policy change after evaluation, no dashboards proliferation, nothing pushed/deployed | single-use evaluation enforced by orchestration order | split/gate tests | git history (freeze commit precedes evaluation artifacts) | done |

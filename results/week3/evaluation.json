@@ -1,0 +1,639 @@
+{
+  "n_evaluation": 25601,
+  "fold_coverage": {
+    "per_arm_counts": {
+      "0": [
+        1705,
+        1705,
+        1705,
+        1704,
+        1704
+      ],
+      "1": [
+        1705,
+        1705,
+        1705,
+        1704,
+        1704
+      ],
+      "2": [
+        1711,
+        1711,
+        1711,
+        1711,
+        1711
+      ]
+    },
+    "all_folds_cover_all_arms": true
+  },
+  "point_estimates": {
+    "no_email": {
+      "spend_ipw": 0.7020241396820438,
+      "spend_dr": 0.7128061189230374,
+      "conversion_ipw": 0.005741963204562322,
+      "conversion_dr": 0.005768867242464417,
+      "ess": 8523.0,
+      "allocation": {
+        "assignment_counts": {
+          "0": 25601,
+          "1": 0,
+          "2": 0
+        },
+        "treated": 0,
+        "capacity": 10000,
+        "capacity_utilization": 0.0,
+        "treated_share": 0.0,
+        "mens_share_of_treated": null
+      },
+      "spend_dr_ci": [
+        0.46097401911599917,
+        0.9725450015658011
+      ],
+      "spend_ipw_ci": [
+        0.4488260028905121,
+        0.9626393988516073
+      ],
+      "conversion_dr_ci": [
+        0.004237579769622418,
+        0.007387070440241922
+      ],
+      "conversion_ipw_ci": [
+        0.0042185852115151756,
+        0.007382524120151557
+      ]
+    },
+    "mens_all": {
+      "spend_ipw": 1.0728342642865516,
+      "spend_dr": 1.0898951811571667,
+      "conversion_ipw": 0.009491816725909144,
+      "conversion_dr": 0.00957742052055647,
+      "ess": 8454.0,
+      "allocation": {
+        "assignment_counts": {
+          "0": 15601,
+          "1": 10000,
+          "2": 0
+        },
+        "treated": 10000,
+        "capacity": 10000,
+        "capacity_utilization": 1.0,
+        "treated_share": 0.3906097418069607,
+        "mens_share_of_treated": 1.0
+      },
+      "spend_dr_ci": [
+        0.802153121098898,
+        1.4011542375631238
+      ],
+      "spend_ipw_ci": [
+        0.7866429241045273,
+        1.3839161360884342
+      ],
+      "conversion_dr_ci": [
+        0.0075969245177176506,
+        0.01169080508903134
+      ],
+      "conversion_ipw_ci": [
+        0.007499707042693645,
+        0.011604038904730269
+      ]
+    },
+    "womens_all": {
+      "spend_ipw": 0.9028416858716457,
+      "spend_dr": 0.9102914417245298,
+      "conversion_ipw": 0.0072653411976094685,
+      "conversion_dr": 0.0072997632135276625,
+      "ess": 8473.0,
+      "allocation": {
+        "assignment_counts": {
+          "0": 15601,
+          "1": 0,
+          "2": 10000
+        },
+        "treated": 10000,
+        "capacity": 10000,
+        "capacity_utilization": 1.0,
+        "treated_share": 0.3906097418069607,
+        "mens_share_of_treated": 0.0
+      },
+      "spend_dr_ci": [
+        0.6061424303697955,
+        1.2257803019623923
+      ],
+      "spend_ipw_ci": [
+        0.5937850279285964,
+        1.2195613452599505
+      ],
+      "conversion_dr_ci": [
+        0.005557355264513992,
+        0.009195821824960192
+      ],
+      "conversion_ipw_ci": [
+        0.0055075973594781455,
+        0.009143197531346415
+      ]
+    },
+    "best_uniform": {
+      "spend_ipw": 1.0728342642865516,
+      "spend_dr": 1.0898951811571667,
+      "conversion_ipw": 0.009491816725909144,
+      "conversion_dr": 0.00957742052055647,
+      "ess": 8454.0,
+      "allocation": {
+        "assignment_counts": {
+          "0": 15601,
+          "1": 10000,
+          "2": 0
+        },
+        "treated": 10000,
+        "capacity": 10000,
+        "capacity_utilization": 1.0,
+        "treated_share": 0.3906097418069607,
+        "mens_share_of_treated": 1.0
+      },
+      "spend_dr_ci": [
+        0.802153121098898,
+        1.4011542375631238
+      ],
+      "spend_ipw_ci": [
+        0.7866429241045273,
+        1.3839161360884342
+      ],
+      "conversion_dr_ci": [
+        0.0075969245177176506,
+        0.01169080508903134
+      ],
+      "conversion_ipw_ci": [
+        0.007499707042693645,
+        0.011604038904730269
+      ]
+    },
+    "business_rule": {
+      "spend_ipw": 0.8711964376391548,
+      "spend_dr": 0.8858479692446323,
+      "conversion_ipw": 0.008085621655404086,
+      "conversion_dr": 0.008162810304667025,
+      "ess": 8460.0,
+      "allocation": {
+        "assignment_counts": {
+          "0": 15601,
+          "1": 6269,
+          "2": 3731
+        },
+        "treated": 10000,
+        "capacity": 10000,
+        "capacity_utilization": 1.0,
+        "treated_share": 0.3906097418069607,
+        "mens_share_of_treated": 0.6269
+      },
+      "spend_dr_ci": [
+        0.6331998405864662,
+        1.16405372770423
+      ],
+      "spend_ipw_ci": [
+        0.6241028280145308,
+        1.1491137260263267
+      ],
+      "conversion_dr_ci": [
+        0.006303499437030616,
+        0.009995011554775878
+      ],
+      "conversion_ipw_ci": [
+        0.006210694894730674,
+        0.009960548416077497
+      ]
+    },
+    "t_learner": {
+      "spend_ipw": 1.068128198117261,
+      "spend_dr": 1.072990075345063,
+      "conversion_ipw": 0.008671536268114528,
+      "conversion_dr": 0.00868834020942569,
+      "ess": 8524.0,
+      "allocation": {
+        "assignment_counts": {
+          "0": 15601,
+          "1": 6760,
+          "2": 3240
+        },
+        "treated": 10000,
+        "capacity": 10000,
+        "capacity_utilization": 1.0,
+        "treated_share": 0.3906097418069607,
+        "mens_share_of_treated": 0.676
+      },
+      "spend_dr_ci": [
+        0.7670929155137022,
+        1.4157989979740082
+      ],
+      "spend_ipw_ci": [
+        0.7624048377016523,
+        1.4141111284715437
+      ],
+      "conversion_dr_ci": [
+        0.006811298807706244,
+        0.010740274976313009
+      ],
+      "conversion_ipw_ci": [
+        0.0067966095074411155,
+        0.010780828873872115
+      ]
+    },
+    "x_learner": {
+      "spend_ipw": 1.0820507011444866,
+      "spend_dr": 1.0923998367417604,
+      "conversion_ipw": 0.008319987500488263,
+      "conversion_dr": 0.00839185808584938,
+      "ess": 8518.0,
+      "allocation": {
+        "assignment_counts": {
+          "0": 15601,
+          "1": 6091,
+          "2": 3909
+        },
+        "treated": 10000,
+        "capacity": 10000,
+        "capacity_utilization": 1.0,
+        "treated_share": 0.3906097418069607,
+        "mens_share_of_treated": 0.6091
+      },
+      "spend_dr_ci": [
+        0.7712616975998224,
+        1.441352229987883
+      ],
+      "spend_ipw_ci": [
+        0.7581028475450178,
+        1.4295975547830164
+      ],
+      "conversion_dr_ci": [
+        0.006594288776545719,
+        0.010383887702900187
+      ],
+      "conversion_ipw_ci": [
+        0.006559314089293387,
+        0.010312097183703762
+      ]
+    }
+  },
+  "bootstrap_spend": {
+    "no_email": {
+      "ipw": [
+        0.4488260028905121,
+        0.9626393988516073
+      ],
+      "dr": [
+        0.46097401911599917,
+        0.9725450015658011
+      ]
+    },
+    "mens_all": {
+      "ipw": [
+        0.7866429241045273,
+        1.3839161360884342
+      ],
+      "dr": [
+        0.802153121098898,
+        1.4011542375631238
+      ]
+    },
+    "womens_all": {
+      "ipw": [
+        0.5937850279285964,
+        1.2195613452599505
+      ],
+      "dr": [
+        0.6061424303697955,
+        1.2257803019623923
+      ]
+    },
+    "best_uniform": {
+      "ipw": [
+        0.7866429241045273,
+        1.3839161360884342
+      ],
+      "dr": [
+        0.802153121098898,
+        1.4011542375631238
+      ]
+    },
+    "business_rule": {
+      "ipw": [
+        0.6241028280145308,
+        1.1491137260263267
+      ],
+      "dr": [
+        0.6331998405864662,
+        1.16405372770423
+      ]
+    },
+    "t_learner": {
+      "ipw": [
+        0.7624048377016523,
+        1.4141111284715437
+      ],
+      "dr": [
+        0.7670929155137022,
+        1.4157989979740082
+      ]
+    },
+    "x_learner": {
+      "ipw": [
+        0.7581028475450178,
+        1.4295975547830164
+      ],
+      "dr": [
+        0.7712616975998224,
+        1.441352229987883
+      ]
+    }
+  },
+  "bootstrap_conversion": {
+    "no_email": {
+      "ipw": [
+        0.0042185852115151756,
+        0.007382524120151557
+      ],
+      "dr": [
+        0.004237579769622418,
+        0.007387070440241922
+      ]
+    },
+    "mens_all": {
+      "ipw": [
+        0.007499707042693645,
+        0.011604038904730269
+      ],
+      "dr": [
+        0.0075969245177176506,
+        0.01169080508903134
+      ]
+    },
+    "womens_all": {
+      "ipw": [
+        0.0055075973594781455,
+        0.009143197531346415
+      ],
+      "dr": [
+        0.005557355264513992,
+        0.009195821824960192
+      ]
+    },
+    "best_uniform": {
+      "ipw": [
+        0.007499707042693645,
+        0.011604038904730269
+      ],
+      "dr": [
+        0.0075969245177176506,
+        0.01169080508903134
+      ]
+    },
+    "business_rule": {
+      "ipw": [
+        0.006210694894730674,
+        0.009960548416077497
+      ],
+      "dr": [
+        0.006303499437030616,
+        0.009995011554775878
+      ]
+    },
+    "t_learner": {
+      "ipw": [
+        0.0067966095074411155,
+        0.010780828873872115
+      ],
+      "dr": [
+        0.006811298807706244,
+        0.010740274976313009
+      ]
+    },
+    "x_learner": {
+      "ipw": [
+        0.006559314089293387,
+        0.010312097183703762
+      ],
+      "dr": [
+        0.006594288776545719,
+        0.010383887702900187
+      ]
+    }
+  },
+  "differences": {
+    "t_learner_vs_best_uniform": {
+      "mean_diff": -0.017554995119279198,
+      "ci_low": -0.24672301711354572,
+      "ci_high": 0.22982750657428824,
+      "lcl_positive": false
+    },
+    "x_learner_vs_best_uniform": {
+      "mean_diff": 0.0018133430592420098,
+      "ci_low": -0.24863240378552,
+      "ci_high": 0.2719081100308875,
+      "lcl_positive": false
+    },
+    "t_learner_vs_mens_all": {
+      "mean_diff": -0.017554995119279198,
+      "ci_low": -0.24672301711354572,
+      "ci_high": 0.22982750657428824,
+      "lcl_positive": false
+    },
+    "best_uniform_vs_no_email": {
+      "mean_diff": 0.37861504159645204,
+      "ci_low": 0.06457524288414906,
+      "ci_high": 0.6713465313450764,
+      "lcl_positive": true
+    },
+    "mens_all_vs_no_email": {
+      "mean_diff": 0.37861504159645204,
+      "ci_low": 0.06457524288414906,
+      "ci_high": 0.6713465313450764,
+      "lcl_positive": true
+    }
+  },
+  "segment_difference_t_vs_uniform": {
+    "history_low": 0.14207409313459574,
+    "history_mid": 0.0027543916651310285,
+    "history_high": -0.1955414985686521,
+    "newbie": -0.08969582361959394,
+    "established": 0.057956118903942366
+  },
+  "uplift_diagnostics": {
+    "t_learner": {
+      "spend_qini": {
+        "auuc": 1.8488085965180587,
+        "qini_area": 1.1762383854431493,
+        "qini_coefficient": 1.7488707737490656,
+        "full_population_gain": 1.3451404242021803,
+        "uplift_at_k": 1.9688502874281433,
+        "uplift_at_k_fraction": 0.15625
+      },
+      "calibration_spend": {
+        "n_bands": 10,
+        "bands": [
+          {
+            "band": 0,
+            "n": 2568,
+            "mean_predicted_uplift": -0.397652553163239,
+            "observed_incremental": -0.721752336448598
+          },
+          {
+            "band": 1,
+            "n": 2552,
+            "mean_predicted_uplift": 0.19410454043258096,
+            "observed_incremental": 0.19970219435736647
+          },
+          {
+            "band": 2,
+            "n": 2561,
+            "mean_predicted_uplift": 0.47764688537298416,
+            "observed_incremental": 0.788141351034752
+          },
+          {
+            "band": 3,
+            "n": 2560,
+            "mean_predicted_uplift": 0.6597122226283046,
+            "observed_incremental": 0.6174257812499999
+          },
+          {
+            "band": 4,
+            "n": 2556,
+            "mean_predicted_uplift": 0.8104389960563515,
+            "observed_incremental": 1.2425938967136152
+          },
+          {
+            "band": 5,
+            "n": 2562,
+            "mean_predicted_uplift": 0.9847345044477804,
+            "observed_incremental": 0.07289227166276346
+          },
+          {
+            "band": 6,
+            "n": 2559,
+            "mean_predicted_uplift": 1.1723519862101424,
+            "observed_incremental": 0.8238452520515825
+          },
+          {
+            "band": 7,
+            "n": 2555,
+            "mean_predicted_uplift": 1.3809653382777851,
+            "observed_incremental": 1.430583170254403
+          },
+          {
+            "band": 8,
+            "n": 2573,
+            "mean_predicted_uplift": 1.7146826383190856,
+            "observed_incremental": 0.7635367275553827
+          },
+          {
+            "band": 9,
+            "n": 2555,
+            "mean_predicted_uplift": 2.969120232061664,
+            "observed_incremental": 0.6012915851272018
+          }
+        ],
+        "spearman_band_vs_observed": 0.3939393939393939,
+        "monotone_adjacent_pairs": "5/9",
+        "top_band": {
+          "band": 9,
+          "n": 2555,
+          "mean_predicted_uplift": 2.969120232061664,
+          "observed_incremental": 0.6012915851272018
+        },
+        "bottom_band": {
+          "band": 0,
+          "n": 2568,
+          "mean_predicted_uplift": -0.397652553163239,
+          "observed_incremental": -0.721752336448598
+        }
+      }
+    },
+    "x_learner": {
+      "spend_qini": {
+        "auuc": 1.9362688891041415,
+        "qini_area": 1.270261507596188,
+        "qini_coefficient": 1.907278421929951,
+        "full_population_gain": 1.332014765048241,
+        "uplift_at_k": 2.14371407148213,
+        "uplift_at_k_fraction": 0.15625
+      },
+      "calibration_spend": {
+        "n_bands": 10,
+        "bands": [
+          {
+            "band": 0,
+            "n": 2562,
+            "mean_predicted_uplift": 0.16056133921181748,
+            "observed_incremental": 0.4626112412177986
+          },
+          {
+            "band": 1,
+            "n": 2562,
+            "mean_predicted_uplift": 0.3709729061379054,
+            "observed_incremental": 0.25944964871194376
+          },
+          {
+            "band": 2,
+            "n": 2557,
+            "mean_predicted_uplift": 0.5162731677816104,
+            "observed_incremental": -0.11700821274931561
+          },
+          {
+            "band": 3,
+            "n": 2558,
+            "mean_predicted_uplift": 0.6530541268256478,
+            "observed_incremental": 0.5008639562157936
+          },
+          {
+            "band": 4,
+            "n": 2560,
+            "mean_predicted_uplift": 0.7869841756261237,
+            "observed_incremental": 0.9420234375000002
+          },
+          {
+            "band": 5,
+            "n": 2560,
+            "mean_predicted_uplift": 0.9276164745772839,
+            "observed_incremental": 0.3376171875
+          },
+          {
+            "band": 6,
+            "n": 2544,
+            "mean_predicted_uplift": 1.050006076148066,
+            "observed_incremental": 0.3158490566037734
+          },
+          {
+            "band": 7,
+            "n": 2578,
+            "mean_predicted_uplift": 1.1786042300193402,
+            "observed_incremental": 2.0285841737781225
+          },
+          {
+            "band": 8,
+            "n": 2561,
+            "mean_predicted_uplift": 1.3736351705523127,
+            "observed_incremental": 0.14564232721593084
+          },
+          {
+            "band": 9,
+            "n": 2559,
+            "mean_predicted_uplift": 2.6141633187080666,
+            "observed_incremental": 1.4124150058616656
+          }
+        ],
+        "spearman_band_vs_observed": 0.32121212121212117,
+        "monotone_adjacent_pairs": "4/9",
+        "top_band": {
+          "band": 9,
+          "n": 2559,
+          "mean_predicted_uplift": 2.6141633187080666,
+          "observed_incremental": 1.4124150058616656
+        },
+        "bottom_band": {
+          "band": 0,
+          "n": 2562,
+          "mean_predicted_uplift": 0.16056133921181748,
+          "observed_incremental": 0.4626112412177986
+        }
+      }
+    }
+  }
+}

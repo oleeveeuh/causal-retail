@@ -1,0 +1,55 @@
+{
+  "frozen_before_evaluation": true,
+  "policies": [
+    "no_email",
+    "mens_all",
+    "womens_all",
+    "best_uniform",
+    "business_rule",
+    "t_learner",
+    "x_learner"
+  ],
+  "causal_forest": {
+    "implemented": false,
+    "reason": "optional per plan; development-only diagnostics (omnibus heterogeneity, interaction signal size) do not justify a fourth model family; decision made before evaluation"
+  },
+  "capacity_recipients": 10000,
+  "capacity_share_of_64000": 0.15625,
+  "best_uniform_arm": 1,
+  "best_uniform_dev_ipw_spend": {
+    "mens": 1.3997950467460092,
+    "womens": 1.100538816115003
+  },
+  "heterogeneity_basis": "false",
+  "base_learner": "sklearn GradientBoostingRegressor",
+  "base_learner_params": {
+    "n_estimators": 150,
+    "learning_rate": 0.05,
+    "max_depth": 2,
+    "min_samples_leaf": 100
+  },
+  "tuning_budget": "none (0 search iterations, identical budgets)",
+  "features": "hillstrom.dictionary.encode_covariates (pre-treatment only)",
+  "business_rule": "Prespecified rule returns (priority, arm_code) for every customer.\n\n    mens/womens are the 0/1 pre-treatment flags. Priority: customers matching\n    the rule get a history-based score (higher spend = higher priority);\n    non-matching customers get -inf (never treated under capacity).\n    ",
+  "gate_thresholds": {
+    "min_ess": 3000,
+    "min_calibration_spearman": 0.5,
+    "min_monotone_adjacent_share": 0.5,
+    "min_segments_with_positive_difference": 3,
+    "min_subsample_direction_share": 0.8,
+    "cost_margin_for_gate": 0.2,
+    "cost_contact_for_gate": 0.05
+  },
+  "seeds": {
+    "crossfit": 20261113,
+    "learners": 20261113,
+    "stability": 20261113,
+    "ope_bootstrap": 20261113
+  },
+  "code_sha256": {
+    "learners.py": "b20074149b0a74cc611b45bc6ebae200fcde3b990137ea1e5a5a0c0780d594df",
+    "policies.py": "43fd8017780462c489954c530603bc582c4daef022bec13955968d65b42d816a",
+    "ope.py": "db584cccb9e8ee885bdade62ef8cc6518788e722ce59c93018e8bdf4be63c07a",
+    "crossfit.py": "1794547740b60dcb4de690cd14cc44aa7afc5c0ee50a42cd42aea9d97b4d9f97"
+  }
+}

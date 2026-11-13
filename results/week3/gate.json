@@ -1,0 +1,57 @@
+{
+  "best_learner": "x_learner",
+  "best_uniform_arm": "Mens E-Mail",
+  "checks": {
+    "value_exceeds_best_uniform": {
+      "value": 1.0923998367417604,
+      "best_uniform": 1.0898951811571667,
+      "pass": true
+    },
+    "lcl_exceeds_best_uniform": {
+      "mean_diff": 0.0018133430592420098,
+      "ci_low": -0.24863240378552,
+      "pass": false
+    },
+    "ess_adequate": {
+      "ess": 8518.0,
+      "threshold": 3000,
+      "pass": true
+    },
+    "calibration_acceptable": {
+      "spearman": 0.32121212121212117,
+      "monotone_adjacent_share": 0.4444444444444444,
+      "pass": false
+    },
+    "not_driven_by_one_subgroup": {
+      "segments_positive": 3,
+      "segments_checked": 5,
+      "segment_differences": {
+        "history_low": 0.14207409313459574,
+        "history_mid": 0.0027543916651310285,
+        "history_high": -0.1955414985686521,
+        "newbie": -0.08969582361959394,
+        "established": 0.057956118903942366
+      },
+      "pass": true
+    },
+    "direction_stable_under_subsampling": {
+      "share": 1.0,
+      "threshold": 0.8,
+      "pass": true
+    },
+    "cost_sensitivity_supports_value": {
+      "lcl_incremental_spend": -0.24863240378552,
+      "margin": 0.2,
+      "contact_cost": 0.05,
+      "lcl_net_margin_per_customer": -0.09972648075710401,
+      "pass": false
+    }
+  },
+  "passed": false,
+  "decision": "refuse personalization; recommend best supported uniform policy (Mens E-Mail) or no campaign",
+  "failed_criteria": [
+    "lcl_exceeds_best_uniform",
+    "calibration_acceptable",
+    "cost_sensitivity_supports_value"
+  ]
+}

@@ -64,7 +64,33 @@ SEEDS: dict[str, int] = {
     "ri": 20261113,          # Week 2 randomization-inference permutations
     "aa": 20261113,          # Week 2 A/A control splits
     "falsification": 20261113, # Week 2 shuffled-treatment falsification
-    # Week 3 extends this dict in one place only.
+    "crossfit": 20261113,    # Week 3 cross-fitting folds
+    "learners": 20261113,    # Week 3 T/X learner base seeds
+    "stability": 20261113,   # Week 3 development subsampling
+    "ope_bootstrap": 20261113, # Week 3 policy-value bootstrap
+    "week3": 20261113,       # Week 3 misc (uplift bands, etc.)
+}
+
+# ---------------------------------------------------------------------------
+# Week 3 predeclared analysis parameters (frozen before evaluation)
+# ---------------------------------------------------------------------------
+
+WEEK3_PARAMS = {
+    "capacity_recipients": 10_000,   # plan §16: treat top 15.625% of 64,000
+    "crossfit_folds": 5,
+    "base_learner": (
+        "GradientBoostingRegressor(n_estimators=150, learning_rate=0.05, "
+        "max_depth=2, min_samples_leaf=100) - fixed, identical across arms "
+        "and learners; no hyperparameter search (budget 0, anti-proliferation)"
+    ),
+    "subsample_reps": 20,
+    "subsample_frac": 0.8,
+    "policy_value_bootstrap_reps": 2000,
+    "uplift_score_bands": 10,
+    #: cost/margin grid for the decision frontier (assumptions, not observed)
+    "gross_margins": [0.20, 0.30, 0.40, 0.50],
+    "contact_costs": [0.05, 0.10, 0.25, 0.50],
+    "capacities": [10_000, 20_000, 64_000],
 }
 
 # ---------------------------------------------------------------------------

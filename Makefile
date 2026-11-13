@@ -4,7 +4,7 @@
 PY      := .venv/bin/python
 PIP     := .venv/bin/pip
 
-.PHONY: help setup acquire db diagnostics week1 week2 test test-fast lint typecheck fmt clean
+.PHONY: help setup acquire db diagnostics week1 week2 week3 extracts test test-fast lint typecheck fmt clean
 
 help:
 	@echo "setup        - create .venv and install locked dependencies + dev tools"
@@ -36,6 +36,12 @@ week1: db diagnostics test lint typecheck
 
 week2:
 	$(PY) -m hillstrom.week2
+
+week3:
+	$(PY) -m hillstrom.week3
+
+extracts:
+	$(PY) -m hillstrom.tableau_extract
 
 test:
 	$(PY) -m pytest

@@ -1,0 +1,568 @@
+{
+  "note": "Net value = incremental spend x margin - contact cost x treated share. Margins and costs are ASSUMED scenario parameters, not observed data; no profit or ROI is claimed.",
+  "value_by_capacity": [
+    {
+      "capacity": 10000,
+      "policy": "no_email",
+      "value_spend_per_customer": 0.7128061189230374,
+      "treated_share": 0.0,
+      "ess": 8523.0
+    },
+    {
+      "capacity": 10000,
+      "policy": "mens_all",
+      "value_spend_per_customer": 1.0898951811571667,
+      "treated_share": 0.3906097418069607,
+      "ess": 8454.0
+    },
+    {
+      "capacity": 10000,
+      "policy": "womens_all",
+      "value_spend_per_customer": 0.9102914417245298,
+      "treated_share": 0.3906097418069607,
+      "ess": 8473.0
+    },
+    {
+      "capacity": 10000,
+      "policy": "best_uniform",
+      "value_spend_per_customer": 1.0898951811571667,
+      "treated_share": 0.3906097418069607,
+      "ess": 8454.0
+    },
+    {
+      "capacity": 10000,
+      "policy": "business_rule",
+      "value_spend_per_customer": 0.8858479692446323,
+      "treated_share": 0.3906097418069607,
+      "ess": 8460.0
+    },
+    {
+      "capacity": 10000,
+      "policy": "t_learner",
+      "value_spend_per_customer": 1.072990075345063,
+      "treated_share": 0.3906097418069607,
+      "ess": 8524.0
+    },
+    {
+      "capacity": 10000,
+      "policy": "x_learner",
+      "value_spend_per_customer": 1.0923998367417604,
+      "treated_share": 0.3906097418069607,
+      "ess": 8518.0
+    },
+    {
+      "capacity": 20000,
+      "policy": "no_email",
+      "value_spend_per_customer": 0.7128061189230374,
+      "treated_share": 0.0,
+      "ess": 8523.0
+    },
+    {
+      "capacity": 20000,
+      "policy": "mens_all",
+      "value_spend_per_customer": 1.3043866624256326,
+      "treated_share": 0.7812194836139214,
+      "ess": 8471.0
+    },
+    {
+      "capacity": 20000,
+      "policy": "womens_all",
+      "value_spend_per_customer": 0.9844291877240053,
+      "treated_share": 0.7812194836139214,
+      "ess": 8519.0
+    },
+    {
+      "capacity": 20000,
+      "policy": "best_uniform",
+      "value_spend_per_customer": 1.3043866624256326,
+      "treated_share": 0.7812194836139214,
+      "ess": 8471.0
+    },
+    {
+      "capacity": 20000,
+      "policy": "business_rule",
+      "value_spend_per_customer": 0.9215956876750828,
+      "treated_share": 0.41881176516542323,
+      "ess": 8480.0
+    },
+    {
+      "capacity": 20000,
+      "policy": "t_learner",
+      "value_spend_per_customer": 1.35775686939405,
+      "treated_share": 0.7812194836139214,
+      "ess": 8390.0
+    },
+    {
+      "capacity": 20000,
+      "policy": "x_learner",
+      "value_spend_per_customer": 1.2834686003241198,
+      "treated_share": 0.7812194836139214,
+      "ess": 8367.0
+    },
+    {
+      "capacity": 64000,
+      "policy": "no_email",
+      "value_spend_per_customer": 0.7128061189230374,
+      "treated_share": 0.0,
+      "ess": 8523.0
+    },
+    {
+      "capacity": 64000,
+      "policy": "mens_all",
+      "value_spend_per_customer": 1.4599881014834297,
+      "treated_share": 1.0,
+      "ess": 8523.0
+    },
+    {
+      "capacity": 64000,
+      "policy": "womens_all",
+      "value_spend_per_customer": 1.0282758431366437,
+      "treated_share": 1.0,
+      "ess": 8555.0
+    },
+    {
+      "capacity": 64000,
+      "policy": "best_uniform",
+      "value_spend_per_customer": 1.4599881014834297,
+      "treated_share": 1.0,
+      "ess": 8523.0
+    },
+    {
+      "capacity": 64000,
+      "policy": "business_rule",
+      "value_spend_per_customer": 0.9215956876750828,
+      "treated_share": 0.41881176516542323,
+      "ess": 8480.0
+    },
+    {
+      "capacity": 64000,
+      "policy": "t_learner",
+      "value_spend_per_customer": 1.3706331028388625,
+      "treated_share": 0.9131674543963126,
+      "ess": 8428.0
+    },
+    {
+      "capacity": 64000,
+      "policy": "x_learner",
+      "value_spend_per_customer": 1.3614221062634901,
+      "treated_share": 0.9879692199523457,
+      "ess": 8358.0
+    }
+  ],
+  "scenarios": [
+    {
+      "margin": 0.2,
+      "contact_cost": 0.05,
+      "capacity": 10000,
+      "preferred_policy": "x_learner",
+      "net_per_customer": 0.056388256473396584,
+      "incremental_spend_per_customer": 0.3795937178187231
+    },
+    {
+      "margin": 0.2,
+      "contact_cost": 0.05,
+      "capacity": 20000,
+      "preferred_policy": "t_learner",
+      "net_per_customer": 0.08992917591350647,
+      "incremental_spend_per_customer": 0.6449507504710127
+    },
+    {
+      "margin": 0.2,
+      "contact_cost": 0.05,
+      "capacity": 64000,
+      "preferred_policy": "mens_all",
+      "net_per_customer": 0.09943639651207849,
+      "incremental_spend_per_customer": 0.7471819825603924
+    },
+    {
+      "margin": 0.2,
+      "contact_cost": 0.1,
+      "capacity": 10000,
+      "preferred_policy": "x_learner",
+      "net_per_customer": 0.03685776938304855,
+      "incremental_spend_per_customer": 0.3795937178187231
+    },
+    {
+      "margin": 0.2,
+      "contact_cost": 0.1,
+      "capacity": 20000,
+      "preferred_policy": "t_learner",
+      "net_per_customer": 0.0508682017328104,
+      "incremental_spend_per_customer": 0.6449507504710127
+    },
+    {
+      "margin": 0.2,
+      "contact_cost": 0.1,
+      "capacity": 64000,
+      "preferred_policy": "mens_all",
+      "net_per_customer": 0.049436396512078484,
+      "incremental_spend_per_customer": 0.7471819825603924
+    },
+    {
+      "margin": 0.2,
+      "contact_cost": 0.25,
+      "capacity": 10000,
+      "preferred_policy": "no_email",
+      "net_per_customer": 0.0,
+      "incremental_spend_per_customer": 0.0
+    },
+    {
+      "margin": 0.2,
+      "contact_cost": 0.25,
+      "capacity": 20000,
+      "preferred_policy": "no_email",
+      "net_per_customer": 0.0,
+      "incremental_spend_per_customer": 0.0
+    },
+    {
+      "margin": 0.2,
+      "contact_cost": 0.25,
+      "capacity": 64000,
+      "preferred_policy": "no_email",
+      "net_per_customer": 0.0,
+      "incremental_spend_per_customer": 0.0
+    },
+    {
+      "margin": 0.2,
+      "contact_cost": 0.5,
+      "capacity": 10000,
+      "preferred_policy": "no_email",
+      "net_per_customer": 0.0,
+      "incremental_spend_per_customer": 0.0
+    },
+    {
+      "margin": 0.2,
+      "contact_cost": 0.5,
+      "capacity": 20000,
+      "preferred_policy": "no_email",
+      "net_per_customer": 0.0,
+      "incremental_spend_per_customer": 0.0
+    },
+    {
+      "margin": 0.2,
+      "contact_cost": 0.5,
+      "capacity": 64000,
+      "preferred_policy": "no_email",
+      "net_per_customer": 0.0,
+      "incremental_spend_per_customer": 0.0
+    },
+    {
+      "margin": 0.3,
+      "contact_cost": 0.05,
+      "capacity": 10000,
+      "preferred_policy": "x_learner",
+      "net_per_customer": 0.09434762825526889,
+      "incremental_spend_per_customer": 0.3795937178187231
+    },
+    {
+      "margin": 0.3,
+      "contact_cost": 0.05,
+      "capacity": 20000,
+      "preferred_policy": "t_learner",
+      "net_per_customer": 0.15442425096060775,
+      "incremental_spend_per_customer": 0.6449507504710127
+    },
+    {
+      "margin": 0.3,
+      "contact_cost": 0.05,
+      "capacity": 64000,
+      "preferred_policy": "mens_all",
+      "net_per_customer": 0.17415459476811768,
+      "incremental_spend_per_customer": 0.7471819825603924
+    },
+    {
+      "margin": 0.3,
+      "contact_cost": 0.1,
+      "capacity": 10000,
+      "preferred_policy": "x_learner",
+      "net_per_customer": 0.07481714116492086,
+      "incremental_spend_per_customer": 0.3795937178187231
+    },
+    {
+      "margin": 0.3,
+      "contact_cost": 0.1,
+      "capacity": 20000,
+      "preferred_policy": "t_learner",
+      "net_per_customer": 0.11536327677991168,
+      "incremental_spend_per_customer": 0.6449507504710127
+    },
+    {
+      "margin": 0.3,
+      "contact_cost": 0.1,
+      "capacity": 64000,
+      "preferred_policy": "mens_all",
+      "net_per_customer": 0.12415459476811769,
+      "incremental_spend_per_customer": 0.7471819825603924
+    },
+    {
+      "margin": 0.3,
+      "contact_cost": 0.25,
+      "capacity": 10000,
+      "preferred_policy": "x_learner",
+      "net_per_customer": 0.016225679893876757,
+      "incremental_spend_per_customer": 0.3795937178187231
+    },
+    {
+      "margin": 0.3,
+      "contact_cost": 0.25,
+      "capacity": 20000,
+      "preferred_policy": "no_email",
+      "net_per_customer": 0.0,
+      "incremental_spend_per_customer": 0.0
+    },
+    {
+      "margin": 0.3,
+      "contact_cost": 0.25,
+      "capacity": 64000,
+      "preferred_policy": "no_email",
+      "net_per_customer": 0.0,
+      "incremental_spend_per_customer": 0.0
+    },
+    {
+      "margin": 0.3,
+      "contact_cost": 0.5,
+      "capacity": 10000,
+      "preferred_policy": "no_email",
+      "net_per_customer": 0.0,
+      "incremental_spend_per_customer": 0.0
+    },
+    {
+      "margin": 0.3,
+      "contact_cost": 0.5,
+      "capacity": 20000,
+      "preferred_policy": "no_email",
+      "net_per_customer": 0.0,
+      "incremental_spend_per_customer": 0.0
+    },
+    {
+      "margin": 0.3,
+      "contact_cost": 0.5,
+      "capacity": 64000,
+      "preferred_policy": "no_email",
+      "net_per_customer": 0.0,
+      "incremental_spend_per_customer": 0.0
+    },
+    {
+      "margin": 0.4,
+      "contact_cost": 0.05,
+      "capacity": 10000,
+      "preferred_policy": "x_learner",
+      "net_per_customer": 0.1323070000371412,
+      "incremental_spend_per_customer": 0.3795937178187231
+    },
+    {
+      "margin": 0.4,
+      "contact_cost": 0.05,
+      "capacity": 20000,
+      "preferred_policy": "t_learner",
+      "net_per_customer": 0.218919326007709,
+      "incremental_spend_per_customer": 0.6449507504710127
+    },
+    {
+      "margin": 0.4,
+      "contact_cost": 0.05,
+      "capacity": 64000,
+      "preferred_policy": "mens_all",
+      "net_per_customer": 0.248872793024157,
+      "incremental_spend_per_customer": 0.7471819825603924
+    },
+    {
+      "margin": 0.4,
+      "contact_cost": 0.1,
+      "capacity": 10000,
+      "preferred_policy": "x_learner",
+      "net_per_customer": 0.11277651294679317,
+      "incremental_spend_per_customer": 0.3795937178187231
+    },
+    {
+      "margin": 0.4,
+      "contact_cost": 0.1,
+      "capacity": 20000,
+      "preferred_policy": "t_learner",
+      "net_per_customer": 0.17985835182701293,
+      "incremental_spend_per_customer": 0.6449507504710127
+    },
+    {
+      "margin": 0.4,
+      "contact_cost": 0.1,
+      "capacity": 64000,
+      "preferred_policy": "mens_all",
+      "net_per_customer": 0.19887279302415697,
+      "incremental_spend_per_customer": 0.7471819825603924
+    },
+    {
+      "margin": 0.4,
+      "contact_cost": 0.25,
+      "capacity": 10000,
+      "preferred_policy": "x_learner",
+      "net_per_customer": 0.054185051675749066,
+      "incremental_spend_per_customer": 0.3795937178187231
+    },
+    {
+      "margin": 0.4,
+      "contact_cost": 0.25,
+      "capacity": 20000,
+      "preferred_policy": "t_learner",
+      "net_per_customer": 0.06267542928492473,
+      "incremental_spend_per_customer": 0.6449507504710127
+    },
+    {
+      "margin": 0.4,
+      "contact_cost": 0.25,
+      "capacity": 64000,
+      "preferred_policy": "mens_all",
+      "net_per_customer": 0.04887279302415698,
+      "incremental_spend_per_customer": 0.7471819825603924
+    },
+    {
+      "margin": 0.4,
+      "contact_cost": 0.5,
+      "capacity": 10000,
+      "preferred_policy": "no_email",
+      "net_per_customer": 0.0,
+      "incremental_spend_per_customer": 0.0
+    },
+    {
+      "margin": 0.4,
+      "contact_cost": 0.5,
+      "capacity": 20000,
+      "preferred_policy": "no_email",
+      "net_per_customer": 0.0,
+      "incremental_spend_per_customer": 0.0
+    },
+    {
+      "margin": 0.4,
+      "contact_cost": 0.5,
+      "capacity": 64000,
+      "preferred_policy": "no_email",
+      "net_per_customer": 0.0,
+      "incremental_spend_per_customer": 0.0
+    },
+    {
+      "margin": 0.5,
+      "contact_cost": 0.05,
+      "capacity": 10000,
+      "preferred_policy": "x_learner",
+      "net_per_customer": 0.1702663718190135,
+      "incremental_spend_per_customer": 0.3795937178187231
+    },
+    {
+      "margin": 0.5,
+      "contact_cost": 0.05,
+      "capacity": 20000,
+      "preferred_policy": "t_learner",
+      "net_per_customer": 0.2834144010548103,
+      "incremental_spend_per_customer": 0.6449507504710127
+    },
+    {
+      "margin": 0.5,
+      "contact_cost": 0.05,
+      "capacity": 64000,
+      "preferred_policy": "mens_all",
+      "net_per_customer": 0.3235909912801962,
+      "incremental_spend_per_customer": 0.7471819825603924
+    },
+    {
+      "margin": 0.5,
+      "contact_cost": 0.1,
+      "capacity": 10000,
+      "preferred_policy": "x_learner",
+      "net_per_customer": 0.15073588472866548,
+      "incremental_spend_per_customer": 0.3795937178187231
+    },
+    {
+      "margin": 0.5,
+      "contact_cost": 0.1,
+      "capacity": 20000,
+      "preferred_policy": "t_learner",
+      "net_per_customer": 0.2443534268741142,
+      "incremental_spend_per_customer": 0.6449507504710127
+    },
+    {
+      "margin": 0.5,
+      "contact_cost": 0.1,
+      "capacity": 64000,
+      "preferred_policy": "mens_all",
+      "net_per_customer": 0.27359099128019615,
+      "incremental_spend_per_customer": 0.7471819825603924
+    },
+    {
+      "margin": 0.5,
+      "contact_cost": 0.25,
+      "capacity": 10000,
+      "preferred_policy": "x_learner",
+      "net_per_customer": 0.09214442345762137,
+      "incremental_spend_per_customer": 0.3795937178187231
+    },
+    {
+      "margin": 0.5,
+      "contact_cost": 0.25,
+      "capacity": 20000,
+      "preferred_policy": "t_learner",
+      "net_per_customer": 0.127170504332026,
+      "incremental_spend_per_customer": 0.6449507504710127
+    },
+    {
+      "margin": 0.5,
+      "contact_cost": 0.25,
+      "capacity": 64000,
+      "preferred_policy": "mens_all",
+      "net_per_customer": 0.12359099128019618,
+      "incremental_spend_per_customer": 0.7471819825603924
+    },
+    {
+      "margin": 0.5,
+      "contact_cost": 0.5,
+      "capacity": 10000,
+      "preferred_policy": "no_email",
+      "net_per_customer": 0.0,
+      "incremental_spend_per_customer": 0.0
+    },
+    {
+      "margin": 0.5,
+      "contact_cost": 0.5,
+      "capacity": 20000,
+      "preferred_policy": "no_email",
+      "net_per_customer": 0.0,
+      "incremental_spend_per_customer": 0.0
+    },
+    {
+      "margin": 0.5,
+      "contact_cost": 0.5,
+      "capacity": 64000,
+      "preferred_policy": "no_email",
+      "net_per_customer": 0.0,
+      "incremental_spend_per_customer": 0.0
+    }
+  ],
+  "preferred_policy_counts": {
+    "x_learner": 11,
+    "t_learner": 10,
+    "mens_all": 10,
+    "no_email": 17
+  },
+  "break_even": {
+    "mens_all": {
+      "incremental_spend_per_treated_customer": 0.9653857082255944,
+      "break_even_margin_at_cost_0_10": 0.10358554010894025,
+      "break_even_cost_at_margin_0_30": 0.2896157124676783
+    },
+    "best_uniform": {
+      "incremental_spend_per_treated_customer": 0.9653857082255944,
+      "break_even_margin_at_cost_0_10": 0.10358554010894025,
+      "break_even_cost_at_margin_0_30": 0.2896157124676783
+    },
+    "t_learner": {
+      "incremental_spend_per_treated_customer": 0.9221069468360278,
+      "break_even_margin_at_cost_0_10": 0.10844729056984574,
+      "break_even_cost_at_margin_0_30": 0.2766320840508083
+    },
+    "x_learner": {
+      "incremental_spend_per_treated_customer": 0.9717978769877129,
+      "break_even_margin_at_cost_0_10": 0.1029020564543427,
+      "break_even_cost_at_margin_0_30": 0.29153936309631384
+    }
+  },
+  "gate_cost_check_margin": 0.2,
+  "gate_cost_check_cost": 0.05
+}

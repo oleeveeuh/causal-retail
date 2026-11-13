@@ -1,0 +1,114 @@
+{
+  "generated": "2026-11-13",
+  "source_dataset_sha256": "0e5893329d8b93cefecc571777672028290ab69865718020c78c7284f291aece",
+  "no_customer_level_fields": true,
+  "granularity": "arm/segment/policy aggregates only",
+  "files": [
+    {
+      "file": "experiment_overview.csv",
+      "rows": 6,
+      "columns": [
+        "arm",
+        "split",
+        "n",
+        "mean_spend",
+        "visit_rate",
+        "conversion_rate"
+      ],
+      "sha256": "dbbcbfa1b91874b9d299d65aebded1ee002c6ed80f51a43dcde458904b6a0569",
+      "bytes": 582
+    },
+    {
+      "file": "treatment_effects.csv",
+      "rows": 9,
+      "columns": [
+        "outcome",
+        "outcome_role",
+        "contrast",
+        "estimate",
+        "se",
+        "ci_low",
+        "ci_high",
+        "p_value_unadjusted",
+        "p_value_holm",
+        "estimate_per_1000",
+        "relative_effect_vs_comparator",
+        "family"
+      ],
+      "sha256": "ec35d8f5a389fd4e0906c1241e2cb1258045987d95083452b72ba80a3d4bd342",
+      "bytes": 2142
+    },
+    {
+      "file": "outcome_hierarchy.csv",
+      "rows": 3,
+      "columns": [
+        "outcome",
+        "role",
+        "unit",
+        "mde_native",
+        "mde_per_1000",
+        "practical_threshold_native"
+      ],
+      "sha256": "ecff34ceaf53e4309a88b0ac0e6005dd70488913595dd8d5c09ea2399b303444",
+      "bytes": 399
+    },
+    {
+      "file": "segment_effects.csv",
+      "rows": 52,
+      "columns": [
+        "outcome",
+        "segment",
+        "n",
+        "contrast",
+        "estimate",
+        "ci_low",
+        "ci_high"
+      ],
+      "sha256": "a09645a48a6b6685a1939adb8fb9fe651fa2da3b2236d9951c8eef0e87da56ac",
+      "bytes": 5296
+    },
+    {
+      "file": "policy_comparison.csv",
+      "rows": 7,
+      "columns": [
+        "policy",
+        "value_spend_per_customer",
+        "spend_ci_low",
+        "spend_ci_high",
+        "incremental_conversion_per_1000",
+        "ess",
+        "treated",
+        "capacity_utilization"
+      ],
+      "sha256": "a24b858e79d3905c21f2c28407bfb558cfb473d589ef8f146f638c8b6ba0e376",
+      "bytes": 833
+    },
+    {
+      "file": "calibration.csv",
+      "rows": 20,
+      "columns": [
+        "model",
+        "band",
+        "n",
+        "mean_predicted_uplift",
+        "observed_incremental"
+      ],
+      "sha256": "e334597f8e0b5ae5df55400478aca9b588509435da73f650144197be3751cee3",
+      "bytes": 1155
+    },
+    {
+      "file": "cost_sensitivity.csv",
+      "rows": 48,
+      "columns": [
+        "margin",
+        "contact_cost",
+        "capacity",
+        "preferred_policy",
+        "net_per_customer",
+        "incremental_spend_per_customer"
+      ],
+      "sha256": "4f9b552e37d0e560425d87d36e1a0842b85fb8b081cb0aa5105de61d8b882e4e",
+      "bytes": 2580
+    }
+  ]
+}
