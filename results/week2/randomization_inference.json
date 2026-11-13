@@ -1,0 +1,57 @@
+{
+  "reps": 2000,
+  "seed": 20261113,
+  "sharp_null": "no treatment effect for any customer (all contrasts zero)",
+  "arm_counts_preserved": {
+    "No E-Mail": 21306,
+    "Mens E-Mail": 21307,
+    "Womens E-Mail": 21387
+  },
+  "p_values": {
+    "mens_vs_control__spend": {
+      "observed_statistic": 0.7698271558945368,
+      "permutation_p_two_sided": 0.0004997501249375312,
+      "asymptotic_p_unadjusted": 1.1638149682254823e-07
+    },
+    "womens_vs_control__spend": {
+      "observed_statistic": 0.4244122159365967,
+      "permutation_p_two_sided": 0.005497251374312844,
+      "asymptotic_p_unadjusted": 0.0011293971023632475
+    },
+    "mens_vs_womens__spend": {
+      "observed_statistic": 0.34541493995794004,
+      "permutation_p_two_sided": 0.015492253873063468,
+      "asymptotic_p_unadjusted": 0.030468651185299227
+    },
+    "mens_vs_control__visit": {
+      "observed_statistic": 0.07658956365153125,
+      "permutation_p_two_sided": 0.0004997501249375312,
+      "asymptotic_p_unadjusted": 2.707655809356535e-113
+    },
+    "womens_vs_control__visit": {
+      "observed_statistic": 0.045233106587052985,
+      "permutation_p_two_sided": 0.0004997501249375312,
+      "asymptotic_p_unadjusted": 1.9229845896838313e-44
+    },
+    "mens_vs_womens__visit": {
+      "observed_statistic": 0.03135645706447826,
+      "permutation_p_two_sided": 0.0004997501249375312,
+      "asymptotic_p_unadjusted": 3.592136337990253e-18
+    },
+    "mens_vs_control__conversion": {
+      "observed_statistic": 0.006805006519615695,
+      "permutation_p_two_sided": 0.0004997501249375312,
+      "asymptotic_p_unadjusted": 1.469291797925834e-13
+    },
+    "womens_vs_control__conversion": {
+      "observed_statistic": 0.003111057511085258,
+      "permutation_p_two_sided": 0.001999000499750125,
+      "asymptotic_p_unadjusted": 0.0001557515355117247
+    },
+    "mens_vs_womens__conversion": {
+      "observed_statistic": 0.003693949008530437,
+      "permutation_p_two_sided": 0.0004997501249375312,
+      "asymptotic_p_unadjusted": 0.00020563316221772836
+    }
+  }
+}

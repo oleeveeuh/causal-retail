@@ -1,0 +1,165 @@
+{
+  "aa": {
+    "reps": 2000,
+    "seed": 20261113,
+    "alpha": 0.05,
+    "split": "control customers halved",
+    "false_positive_rates": {
+      "spend": 0.0465,
+      "visit": 0.041,
+      "conversion": 0.049
+    },
+    "fp_rate_mc_sd": {
+      "spend": 0.004873397172404482,
+      "visit": 0.004873397172404482,
+      "conversion": 0.004873397172404482
+    },
+    "fp_rate_within_2mc_sd_of_alpha": {
+      "spend": true,
+      "visit": true,
+      "conversion": true
+    },
+    "ci_coverage_at_nominal": {
+      "spend": 0.9535,
+      "visit": 0.959,
+      "conversion": 0.951
+    },
+    "p_value_histogram_deciles": {
+      "spend": [
+        175,
+        221,
+        205,
+        195,
+        191,
+        195,
+        203,
+        211,
+        190,
+        214
+      ],
+      "visit": [
+        202,
+        210,
+        168,
+        238,
+        140,
+        230,
+        193,
+        202,
+        229,
+        188
+      ],
+      "conversion": [
+        147,
+        188,
+        288,
+        192,
+        231,
+        236,
+        0,
+        324,
+        262,
+        132
+      ]
+    },
+    "decile_gof_chi2_p": {
+      "spend": 0.5101527978730556,
+      "visit": 6.038884264279919e-06,
+      "conversion": 3.0424370939347253e-77
+    },
+    "p_value_lattice": {
+      "spend": {
+        "n_unique_pvalues": 1999,
+        "discrete_outcome": false
+      },
+      "visit": {
+        "n_unique_pvalues": 69,
+        "discrete_outcome": true
+      },
+      "conversion": {
+        "n_unique_pvalues": 19,
+        "discrete_outcome": true
+      }
+    },
+    "ks_uniformity_spend_only": {
+      "ks_statistic": 0.015433586323951198,
+      "ks_p_value": 0.721372164420881
+    },
+    "uniformity_assessment": {
+      "spend": true,
+      "visit": true,
+      "conversion": true
+    },
+    "discreteness_note": "visit/conversion A/A p-values live on a finite lattice (~60 atoms because one conversion moves the half-difference by a fixed step), so decile/KS uniformity tests reject even a perfectly calibrated test; calibration for those outcomes is judged by the false-positive rate against its Monte-Carlo binomial sd and by CI coverage."
+  },
+  "falsification": {
+    "seed": 20261113,
+    "shuffled_treatment": {
+      "note": "after label permutation, estimated effects should collapse toward null",
+      "contrasts": {
+        "mens_vs_control__spend": {
+          "estimate": -0.17107143037300698,
+          "se": 0.14819269675112728,
+          "abs_z": 1.1543850278958208
+        },
+        "womens_vs_control__spend": {
+          "estimate": -0.1529310479997581,
+          "se": 0.15023762352315545,
+          "abs_z": 1.017927762789642
+        },
+        "mens_vs_control__visit": {
+          "estimate": 0.000978760695751285,
+          "se": 0.003421427278698701,
+          "abs_z": 0.2860679523557037
+        },
+        "womens_vs_control__visit": {
+          "estimate": 0.0027217835925641976,
+          "se": 0.0034266140990458563,
+          "abs_z": 0.7943070079942999
+        },
+        "mens_vs_control__conversion": {
+          "estimate": -0.00023509861649793906,
+          "se": 0.0009214486033187568,
+          "abs_z": 0.25514023858866425
+        },
+        "womens_vs_control__conversion": {
+          "estimate": -0.0004090776621053921,
+          "se": 0.0009162478964956669,
+          "abs_z": 0.4464705061479251
+        }
+      },
+      "max_abs_z": 1.1543850278958208,
+      "pass": true
+    },
+    "negative_controls": {
+      "note": "apparent effects on pre-treatment history/recency should be null; material effects (p < 0.001) would indicate randomization problems",
+      "results": {
+        "mens_vs_control__history": {
+          "estimate": 1.9532776715049351,
+          "se": 2.4858473555916856,
+          "p_value": 0.43201288940482113,
+          "pass_materiality": true
+        },
+        "womens_vs_control__history": {
+          "estimate": 1.653980225711848,
+          "se": 2.4589481158131936,
+          "p_value": 0.5011817053608175,
+          "pass_materiality": true
+        },
+        "mens_vs_control__recency": {
+          "estimate": 0.02394754329930926,
+          "se": 0.03396266403797759,
+          "p_value": 0.48074326973973214,
+          "pass_materiality": true
+        },
+        "womens_vs_control__recency": {
+          "estimate": 0.0181547066605372,
+          "se": 0.03392416045011097,
+          "p_value": 0.5925450078153375,
+          "pass_materiality": true
+        }
+      },
+      "pass": true
+    }
+  }
+}

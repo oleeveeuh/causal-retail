@@ -1,0 +1,41 @@
+{
+  "reps": 2000,
+  "seed": 20261113,
+  "interval_method": "percentile",
+  "failed_replications": 0,
+  "contrasts": {
+    "mens_vs_control": {
+      "estimate": 0.7698271558945368,
+      "bootstrap_ci_low": 0.4750265330267153,
+      "bootstrap_ci_high": 1.046971475731376,
+      "bootstrap_ci_width": 0.5719449427046606,
+      "analytical_ci_low": 0.4851397325684076,
+      "analytical_ci_high": 1.0545145792206658,
+      "analytical_ci_width": 0.5693748466522582,
+      "width_ratio_bootstrap_over_analytical": 1.004513891099183,
+      "direction_agreement": true
+    },
+    "womens_vs_control": {
+      "estimate": 0.4244122159365967,
+      "bootstrap_ci_low": 0.1710017761498989,
+      "bootstrap_ci_high": 0.687706044835636,
+      "bootstrap_ci_width": 0.5167042686857372,
+      "analytical_ci_low": 0.16895678988377877,
+      "analytical_ci_high": 0.6798676419894147,
+      "analytical_ci_width": 0.510910852105636,
+      "width_ratio_bootstrap_over_analytical": 1.0113393883810151,
+      "direction_agreement": true
+    },
+    "mens_vs_womens": {
+      "estimate": 0.34541493995794004,
+      "bootstrap_ci_low": 0.016777048242272996,
+      "bootstrap_ci_high": 0.6598045894432799,
+      "bootstrap_ci_width": 0.6430275412010069,
+      "analytical_ci_low": 0.03256144962609531,
+      "analytical_ci_high": 0.6582684302897848,
+      "analytical_ci_width": 0.6257069806636895,
+      "width_ratio_bootstrap_over_analytical": 1.0276815843079543,
+      "direction_agreement": true
+    }
+  }
+}

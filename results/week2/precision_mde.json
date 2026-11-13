@@ -1,0 +1,84 @@
+{
+  "note": "Computed from control-group moments before any treatment contrast was rendered (ANALYSIS_PLAN.md section 10). No retrospective power.",
+  "n_control": 21306,
+  "arm_sizes": {
+    "No E-Mail": 21306,
+    "Mens E-Mail": 21307,
+    "Womens E-Mail": 21387
+  },
+  "control_spend_mean": 0.6527893551112361,
+  "control_spend_variance": 134.28637185302165,
+  "control_visit_rate": 0.10616727682343002,
+  "control_conversion_rate": 0.005726086548390125,
+  "mde": {
+    "spend": {
+      "mens_vs_control": {
+        "mde_native": 0.3145420755102081,
+        "mde_per_1000": 314.54207551020806,
+        "practical_threshold_native": 1.0,
+        "mde_exceeds_practical_threshold": false
+      },
+      "womens_vs_control": {
+        "mde_native": 0.3142478015152119,
+        "mde_per_1000": 314.2478015152119,
+        "practical_threshold_native": 1.0,
+        "mde_exceeds_practical_threshold": false
+      },
+      "mens_vs_womens": {
+        "mde_native": 0.3142441073552651,
+        "mde_per_1000": 314.2441073552651,
+        "practical_threshold_native": 1.0,
+        "mde_exceeds_practical_threshold": false
+      }
+    },
+    "visit": {
+      "mens_vs_control": {
+        "mde_native": 0.008361539429547775,
+        "mde_per_1000": 8.361539429547776,
+        "practical_threshold_native": 0.01,
+        "mde_exceeds_practical_threshold": false
+      },
+      "womens_vs_control": {
+        "mde_native": 0.00835371668084791,
+        "mde_per_1000": 8.35371668084791,
+        "practical_threshold_native": 0.01,
+        "mde_exceeds_practical_threshold": false
+      },
+      "mens_vs_womens": {
+        "mde_native": 0.008353618478202034,
+        "mde_per_1000": 8.353618478202034,
+        "practical_threshold_native": 0.01,
+        "mde_exceeds_practical_threshold": false
+      }
+    },
+    "conversion": {
+      "mens_vs_control": {
+        "mde_native": 0.002048069804192255,
+        "mde_per_1000": 2.048069804192255,
+        "practical_threshold_native": 0.005,
+        "mde_exceeds_practical_threshold": false
+      },
+      "womens_vs_control": {
+        "mde_native": 0.002046153705424441,
+        "mde_per_1000": 2.046153705424441,
+        "practical_threshold_native": 0.005,
+        "mde_exceeds_practical_threshold": false
+      },
+      "mens_vs_womens": {
+        "mde_native": 0.002046129651734878,
+        "mde_per_1000": 2.046129651734878,
+        "practical_threshold_native": 0.005,
+        "mde_exceeds_practical_threshold": false
+      }
+    }
+  },
+  "params": {
+    "mde_alpha": 0.05,
+    "mde_power": 0.8,
+    "practical_thresholds": {
+      "spend_dollars_per_customer": 1.0,
+      "visit_percentage_points": 1.0,
+      "conversion_percentage_points": 0.5
+    }
+  }
+}

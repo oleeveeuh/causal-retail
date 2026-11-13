@@ -1,0 +1,110 @@
+[
+  {
+    "estimand_id": "mens_vs_control__spend",
+    "outcome": "spend",
+    "outcome_role": "primary",
+    "treatment_arm": "Mens E-Mail",
+    "comparator_arm": "No E-Mail",
+    "estimator": "difference_in_means_welch",
+    "adjustment": "unadjusted",
+    "confidence_interval": "95% two-sided",
+    "multiplicity_family": "primary_family",
+    "reporting_unit": "dollars per customer (also per 1,000 customers)"
+  },
+  {
+    "estimand_id": "womens_vs_control__spend",
+    "outcome": "spend",
+    "outcome_role": "primary",
+    "treatment_arm": "Womens E-Mail",
+    "comparator_arm": "No E-Mail",
+    "estimator": "difference_in_means_welch",
+    "adjustment": "unadjusted",
+    "confidence_interval": "95% two-sided",
+    "multiplicity_family": "primary_family",
+    "reporting_unit": "dollars per customer (also per 1,000 customers)"
+  },
+  {
+    "estimand_id": "mens_vs_womens__spend",
+    "outcome": "spend",
+    "outcome_role": "primary",
+    "treatment_arm": "Mens E-Mail",
+    "comparator_arm": "Womens E-Mail",
+    "estimator": "difference_in_means_welch",
+    "adjustment": "unadjusted",
+    "confidence_interval": "95% two-sided",
+    "multiplicity_family": "primary_family",
+    "reporting_unit": "dollars per customer (also per 1,000 customers)"
+  },
+  {
+    "estimand_id": "mens_vs_control__visit",
+    "outcome": "visit",
+    "outcome_role": "key_secondary",
+    "treatment_arm": "Mens E-Mail",
+    "comparator_arm": "No E-Mail",
+    "estimator": "difference_in_proportions_wald",
+    "adjustment": "unadjusted",
+    "confidence_interval": "95% two-sided",
+    "multiplicity_family": "secondary_family",
+    "reporting_unit": "percentage points (also per 1,000 customers)"
+  },
+  {
+    "estimand_id": "womens_vs_control__visit",
+    "outcome": "visit",
+    "outcome_role": "key_secondary",
+    "treatment_arm": "Womens E-Mail",
+    "comparator_arm": "No E-Mail",
+    "estimator": "difference_in_proportions_wald",
+    "adjustment": "unadjusted",
+    "confidence_interval": "95% two-sided",
+    "multiplicity_family": "secondary_family",
+    "reporting_unit": "percentage points (also per 1,000 customers)"
+  },
+  {
+    "estimand_id": "mens_vs_womens__visit",
+    "outcome": "visit",
+    "outcome_role": "key_secondary",
+    "treatment_arm": "Mens E-Mail",
+    "comparator_arm": "Womens E-Mail",
+    "estimator": "difference_in_proportions_wald",
+    "adjustment": "unadjusted",
+    "confidence_interval": "95% two-sided",
+    "multiplicity_family": "secondary_family",
+    "reporting_unit": "percentage points (also per 1,000 customers)"
+  },
+  {
+    "estimand_id": "mens_vs_control__conversion",
+    "outcome": "conversion",
+    "outcome_role": "secondary",
+    "treatment_arm": "Mens E-Mail",
+    "comparator_arm": "No E-Mail",
+    "estimator": "difference_in_proportions_wald",
+    "adjustment": "unadjusted",
+    "confidence_interval": "95% two-sided",
+    "multiplicity_family": "secondary_family",
+    "reporting_unit": "percentage points (also per 1,000 customers)"
+  },
+  {
+    "estimand_id": "womens_vs_control__conversion",
+    "outcome": "conversion",
+    "outcome_role": "secondary",
+    "treatment_arm": "Womens E-Mail",
+    "comparator_arm": "No E-Mail",
+    "estimator": "difference_in_proportions_wald",
+    "adjustment": "unadjusted",
+    "confidence_interval": "95% two-sided",
+    "multiplicity_family": "secondary_family",
+    "reporting_unit": "percentage points (also per 1,000 customers)"
+  },
+  {
+    "estimand_id": "mens_vs_womens__conversion",
+    "outcome": "conversion",
+    "outcome_role": "secondary",
+    "treatment_arm": "Mens E-Mail",
+    "comparator_arm": "Womens E-Mail",
+    "estimator": "difference_in_proportions_wald",
+    "adjustment": "unadjusted",
+    "confidence_interval": "95% two-sided",
+    "multiplicity_family": "secondary_family",
+    "reporting_unit": "percentage points (also per 1,000 customers)"
+  }
+]

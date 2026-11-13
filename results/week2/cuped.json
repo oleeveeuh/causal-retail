@@ -1,0 +1,114 @@
+{
+  "covariate": "history (12-month pre-treatment spend, pooled theta)",
+  "note": "CUPED supplements, never replaces, unadjusted randomized estimates.",
+  "outcomes": {
+    "spend": {
+      "pre_post_correlation": 0.021729000144139924,
+      "theta": 0.0012754870330541786,
+      "outcome_variance_ratio": 0.9995278505527361,
+      "variance_reduction_theoretical": 0.0004721494472640328,
+      "promoted": false,
+      "effects": {
+        "mens_vs_control": {
+          "estimate_raw": 0.7698271558945368,
+          "estimate_cuped": 0.7673357755525777,
+          "se_raw": 0.14524656024868676,
+          "se_cuped": 0.14521511383647107,
+          "se_reduction": 0.00021650366219938544,
+          "ci_width_raw": 0.5693748466522582,
+          "ci_width_cuped": 0.5692515718901869
+        },
+        "womens_vs_control": {
+          "estimate_raw": 0.4244122159365967,
+          "estimate_cuped": 0.42230258560577283,
+          "se_raw": 0.13033285852919116,
+          "se_cuped": 0.13030960997747149,
+          "se_reduction": 0.00017837828450961712,
+          "ci_width_raw": 0.510910852105636,
+          "ci_width_cuped": 0.5108197149854501
+        },
+        "mens_vs_womens": {
+          "estimate_raw": 0.34541493995794004,
+          "estimate_cuped": 0.3450331899468049,
+          "se_raw": 0.15961741484165423,
+          "se_cuped": 0.1595715662880902,
+          "se_reduction": 0.0002872402964897436,
+          "ci_width_raw": 0.6257069806636895,
+          "ci_width_cuped": 0.6255272522428257
+        }
+      }
+    },
+    "visit": {
+      "pre_post_correlation": 0.06515335935084075,
+      "theta": 9.001123849458964e-05,
+      "outcome_variance_ratio": 0.9957550397653,
+      "variance_reduction_theoretical": 0.004244960234699788,
+      "promoted": false,
+      "effects": {
+        "mens_vs_control": {
+          "estimate_raw": 0.07658956365153125,
+          "estimate_cuped": 0.07641374670919525,
+          "se_raw": 0.0033858083545245127,
+          "se_cuped": 0.003378360718955716,
+          "se_reduction": 0.0021996624702175227,
+          "ci_width_raw": 0.01327212486684573,
+          "ci_width_cuped": 0.013243325501810732
+        },
+        "womens_vs_control": {
+          "estimate_raw": 0.045233106587052985,
+          "estimate_cuped": 0.045084229778491094,
+          "se_raw": 0.0032343863583279126,
+          "se_cuped": 0.003228023882806916,
+          "se_reduction": 0.001967135281972232,
+          "ci_width_raw": 0.012678561548820744,
+          "ci_width_cuped": 0.01265398758888242
+        },
+        "mens_vs_womens": {
+          "estimate_raw": 0.03135645706447826,
+          "estimate_cuped": 0.031329516930704154,
+          "se_raw": 0.0036079163153119004,
+          "se_cuped": 0.0036002717964794765,
+          "se_reduction": 0.0021188182220249763,
+          "ci_width_raw": 0.014142772074491564,
+          "ci_width_cuped": 0.014113208701432553
+        }
+      }
+    },
+    "conversion": {
+      "pre_post_correlation": 0.02940471820119372,
+      "theta": 1.085963857389154e-05,
+      "outcome_variance_ratio": 0.9991353625475079,
+      "variance_reduction_theoretical": 0.0008646374524916133,
+      "promoted": false,
+      "effects": {
+        "mens_vs_control": {
+          "estimate_raw": 0.006805006519615695,
+          "estimate_cuped": 0.006783794630068697,
+          "se_raw": 0.000920851175531638,
+          "se_cuped": 0.0009204671948262057,
+          "se_reduction": 0.0004169845417318907,
+          "ci_width_raw": 0.0036096702783267633,
+          "ci_width_cuped": 0.0036082815798652006
+        },
+        "womens_vs_control": {
+          "estimate_raw": 0.003111057511085258,
+          "estimate_cuped": 0.003093095883625662,
+          "se_raw": 0.0008226578153482761,
+          "se_cuped": 0.0008224168061077566,
+          "se_reduction": 0.0002929641413756956,
+          "ci_width_raw": 0.003224759379366046,
+          "ci_width_cuped": 0.0032239100058266204
+        },
+        "mens_vs_womens": {
+          "estimate_raw": 0.003693949008530437,
+          "estimate_cuped": 0.003690698746443035,
+          "se_raw": 0.000995138832370407,
+          "se_cuped": 0.0009946653308995409,
+          "se_reduction": 0.0004758144848374668,
+          "ci_width_raw": 0.0039008725421264792,
+          "ci_width_cuped": 0.0038991303650752172
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,196 @@
+{
+  "method": "headlines recomputed via scipy.stats.ttest_ind (Welch) and closed-form Wald/variance formulas, plus arm means via SQL aggregation",
+  "tolerance": "rtol 1e-8 estimates/SEs, 1e-6 p-values",
+  "checks": [
+    {
+      "quantity": "mens_vs_control__spend_estimate",
+      "primary": 0.7698271558945368,
+      "independent": 0.7698271558945368,
+      "abs_diff": 0.0,
+      "within_tolerance": true
+    },
+    {
+      "quantity": "mens_vs_control__spend_se",
+      "primary": 0.14524656024868676,
+      "independent": 0.14524656024868676,
+      "abs_diff": 0.0,
+      "within_tolerance": true
+    },
+    {
+      "quantity": "mens_vs_control__spend_p",
+      "primary": 1.1638149682254823e-07,
+      "independent": 1.1638149682254823e-07,
+      "abs_diff": 0.0,
+      "within_tolerance": true
+    },
+    {
+      "quantity": "mens_vs_control__visit_estimate",
+      "primary": 0.07658956365153125,
+      "independent": 0.07658956365153125,
+      "abs_diff": 0.0,
+      "within_tolerance": true
+    },
+    {
+      "quantity": "mens_vs_control__visit_se",
+      "primary": 0.0033858083545245127,
+      "independent": 0.0033858083545245127,
+      "abs_diff": 0.0,
+      "within_tolerance": true
+    },
+    {
+      "quantity": "mens_vs_control__visit_p",
+      "primary": 2.707655809356535e-113,
+      "independent": 2.707655809356535e-113,
+      "abs_diff": 0.0,
+      "within_tolerance": true
+    },
+    {
+      "quantity": "mens_vs_control__conversion_estimate",
+      "primary": 0.006805006519615695,
+      "independent": 0.006805006519615695,
+      "abs_diff": 0.0,
+      "within_tolerance": true
+    },
+    {
+      "quantity": "mens_vs_control__conversion_se",
+      "primary": 0.000920851175531638,
+      "independent": 0.000920851175531638,
+      "abs_diff": 0.0,
+      "within_tolerance": true
+    },
+    {
+      "quantity": "mens_vs_control__conversion_p",
+      "primary": 1.469291797925834e-13,
+      "independent": 1.469291797925834e-13,
+      "abs_diff": 0.0,
+      "within_tolerance": true
+    },
+    {
+      "quantity": "womens_vs_control__spend_estimate",
+      "primary": 0.4244122159365967,
+      "independent": 0.4244122159365967,
+      "abs_diff": 0.0,
+      "within_tolerance": true
+    },
+    {
+      "quantity": "womens_vs_control__spend_se",
+      "primary": 0.13033285852919116,
+      "independent": 0.13033285852919116,
+      "abs_diff": 0.0,
+      "within_tolerance": true
+    },
+    {
+      "quantity": "womens_vs_control__spend_p",
+      "primary": 0.0011293971023632475,
+      "independent": 0.0011293971023632501,
+      "abs_diff": 2.6020852139652106e-18,
+      "within_tolerance": true
+    },
+    {
+      "quantity": "womens_vs_control__visit_estimate",
+      "primary": 0.045233106587052985,
+      "independent": 0.045233106587052985,
+      "abs_diff": 0.0,
+      "within_tolerance": true
+    },
+    {
+      "quantity": "womens_vs_control__visit_se",
+      "primary": 0.0032343863583279126,
+      "independent": 0.0032343863583279126,
+      "abs_diff": 0.0,
+      "within_tolerance": true
+    },
+    {
+      "quantity": "womens_vs_control__visit_p",
+      "primary": 1.9229845896838313e-44,
+      "independent": 1.9229845896838313e-44,
+      "abs_diff": 0.0,
+      "within_tolerance": true
+    },
+    {
+      "quantity": "womens_vs_control__conversion_estimate",
+      "primary": 0.003111057511085258,
+      "independent": 0.003111057511085258,
+      "abs_diff": 0.0,
+      "within_tolerance": true
+    },
+    {
+      "quantity": "womens_vs_control__conversion_se",
+      "primary": 0.0008226578153482761,
+      "independent": 0.0008226578153482761,
+      "abs_diff": 0.0,
+      "within_tolerance": true
+    },
+    {
+      "quantity": "womens_vs_control__conversion_p",
+      "primary": 0.0001557515355117247,
+      "independent": 0.0001557515355117247,
+      "abs_diff": 0.0,
+      "within_tolerance": true
+    },
+    {
+      "quantity": "mens_vs_womens__spend_estimate",
+      "primary": 0.34541493995794004,
+      "independent": 0.34541493995794004,
+      "abs_diff": 0.0,
+      "within_tolerance": true
+    },
+    {
+      "quantity": "mens_vs_womens__spend_se",
+      "primary": 0.15961741484165423,
+      "independent": 0.15961741484165423,
+      "abs_diff": 0.0,
+      "within_tolerance": true
+    },
+    {
+      "quantity": "mens_vs_womens__spend_p",
+      "primary": 0.030468651185299227,
+      "independent": 0.030468651185299227,
+      "abs_diff": 0.0,
+      "within_tolerance": true
+    },
+    {
+      "quantity": "mens_vs_womens__visit_estimate",
+      "primary": 0.03135645706447826,
+      "independent": 0.03135645706447826,
+      "abs_diff": 0.0,
+      "within_tolerance": true
+    },
+    {
+      "quantity": "mens_vs_womens__visit_se",
+      "primary": 0.0036079163153119004,
+      "independent": 0.0036079163153119004,
+      "abs_diff": 0.0,
+      "within_tolerance": true
+    },
+    {
+      "quantity": "mens_vs_womens__visit_p",
+      "primary": 3.592136337990253e-18,
+      "independent": 3.592136337990253e-18,
+      "abs_diff": 0.0,
+      "within_tolerance": true
+    },
+    {
+      "quantity": "mens_vs_womens__conversion_estimate",
+      "primary": 0.003693949008530437,
+      "independent": 0.003693949008530437,
+      "abs_diff": 0.0,
+      "within_tolerance": true
+    },
+    {
+      "quantity": "mens_vs_womens__conversion_se",
+      "primary": 0.000995138832370407,
+      "independent": 0.000995138832370407,
+      "abs_diff": 0.0,
+      "within_tolerance": true
+    },
+    {
+      "quantity": "mens_vs_womens__conversion_p",
+      "primary": 0.00020563316221772836,
+      "independent": 0.00020563316221772836,
+      "abs_diff": 0.0,
+      "within_tolerance": true
+    }
+  ],
+  "all_within_tolerance": true
+}

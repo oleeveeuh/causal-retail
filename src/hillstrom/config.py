@@ -60,7 +60,40 @@ MIRRORS = [
 SEEDS: dict[str, int] = {
     "split": 20261113,       # 60/40 development/evaluation policy split
     "diagnostics": 20261113, # propensity falsification CV shuffling
-    # Weeks 2-3 extend this dict in one place only.
+    "bootstrap": 20261113,   # Week 2 stratified bootstrap
+    "ri": 20261113,          # Week 2 randomization-inference permutations
+    "aa": 20261113,          # Week 2 A/A control splits
+    "falsification": 20261113, # Week 2 shuffled-treatment falsification
+    # Week 3 extends this dict in one place only.
+}
+
+# ---------------------------------------------------------------------------
+# Week 2 predeclared analysis parameters (recorded before contrasts rendered)
+# ---------------------------------------------------------------------------
+
+WEEK2_PARAMS = {
+    "bootstrap_reps": 2000,
+    "bootstrap_interval": "percentile",
+    "bootstrap_failed_rep_handling": "count_and_report (stat recomputed as NaN)",
+    "ri_reps": 2000,
+    "ri_statistic": "contrast estimate under sharp null (relabel)",
+    "aa_reps": 2000,
+    "aa_alpha": 0.05,
+    "winsorization": (
+        "pooled spend percentiles 99.5 and 99.9 (upper-tail caps; lower "
+        "percentiles are degenerate at $0 because ~99.1% of customers spend "
+        "nothing - see AMENDMENTS.md #1)"
+    ),
+    "cuped_covariate": "history (12-month pre-treatment spend, pooled theta)",
+    #: declared practical thresholds (plan §10 leaves them unspecified;
+    #: declared here before any contrast was rendered)
+    "practical_thresholds": {
+        "spend_dollars_per_customer": 1.00,
+        "visit_percentage_points": 1.0,
+        "conversion_percentage_points": 0.5,
+    },
+    "mde_alpha": 0.05,
+    "mde_power": 0.80,
 }
 
 SPLIT_DEVELOPMENT_FRACTION = 0.60

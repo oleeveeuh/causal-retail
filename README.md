@@ -8,9 +8,10 @@ A reproducible, plan-governed causal analysis of the MineThatData / IBM
 > a campaign launch — and can personalized targeting beat the best
 > uniform campaign?
 
-Status: **design validation only** (Week 1). No treatment effects have been
-estimated, and no published solutions were consulted at any point in this
-work.
+Status: **Week 2 confirmatory analysis complete** (Weeks 1–2). Design validated,
+confirmatory contrasts estimated under the frozen plan. Week 3 (heterogeneity and
+policy evaluation) not started. No published solutions were consulted at any point
+in this work.
 
 ## Repository map
 
@@ -49,6 +50,7 @@ make setup         # venv + pinned dependencies (requirements-lock.txt)
 make acquire       # checksum-verified download (manual fallback in data/README.md)
 make db            # DuckDB layers + SQL quality gate (fails loudly on violations)
 make diagnostics   # randomization diagnostics: SRM, SMD balance, omnibus, propensity falsification
+make week2         # confirmatory analysis: MDE, contrasts, adjustment, bootstrap, RI, A/A
 make test          # full test suite
 make lint          # ruff
 make typecheck     # mypy
@@ -61,12 +63,16 @@ Environment: Python 3.11; all fixed seeds live in `src/hillstrom/config.py`
 
 ## Current status
 
-- **Week 1 (this release):** repository foundation, data provenance and
-  dictionary, SQL data layer with contract checks, frozen 60/40
-  treatment-stratified policy split, randomization diagnostics, and
-  unit-tested statistical utilities. **No treatment-effect contrasts have
-  been computed, displayed, or discussed.**
-- Week 2: confirmatory experiment analysis — planned, not started.
+- **Week 1:** repository foundation, data provenance and dictionary, SQL data
+  layer with contract checks, frozen 60/40 treatment-stratified policy split,
+  randomization diagnostics (all clean), unit-tested statistical utilities.
+- **Week 2 (current):** confirmatory analysis. Both emails increase two-week
+  spend per assigned customer — Men's Email +$0.77/customer (95% CI
+  +$0.49…+$1.05, Holm p < 0.0001), Women's Email +$0.42 (Holm p = 0.002);
+  Men's over Women's +$0.35 (Holm p = 0.031). Calibration (2,000 A/A splits),
+  falsification, negative controls, bootstrap, and randomization inference all
+  pass; independent recomputation agrees to machine precision. See
+  `reports/week2_confirmatory_analysis.md`.
 - Week 3: heterogeneity and policy evaluation — planned, not started.
 
 ## Independence statement

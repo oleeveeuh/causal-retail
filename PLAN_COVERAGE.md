@@ -38,12 +38,24 @@ week, explicitly not started).
 | README: business question, dataset/design, outcome hierarchy, repo map, reproduction, status, independence statement | `README.md` | — | — | done |
 | PLAN_COVERAGE for Week 1 | this file | — | — | done |
 
-## Week 2 — confirmatory analysis: planned, not started
+## Week 2 — confirmatory experiment analysis
 
-Estimand registry, MDE/precision report, unadjusted + adjusted + CUPED
-estimation, bootstrap, randomization inference, spend robustness, A/A
-calibration, falsification, confirmatory report — all **planned** for Week 2.
-Per the Week 1 boundary, no treatment contrasts exist anywhere in this
-repository yet.
+| Requirement | Code | Tests | Artifacts | Status |
+|---|---|---|---|---|
+| Machine-readable estimand registry (9 estimands, roles, estimators, families, units) | `src/hillstrom/estimands.py` | `tests/test_estimands.py` (exactly-once, roles, family sizes) | `results/week2/estimands.json`, metrics.json `estimands` | done |
+| MDE + precision report before contrasts; native + per-1,000 units; vs practical thresholds; no retrospective power | `week2.precision_report`, `config.WEEK2_PARAMS` (thresholds declared pre-contrast, AMENDMENTS #2) | `tests/test_week2_pipeline.py::test_precision_report_uses_control_moments_only` | `results/week2/precision_mde.json`, report §1 | done |
+| Unadjusted effects for all 9 contrasts (means/rates, SEs, CIs, Holm within separate families, per-1,000) | `week2.unadjusted_contrasts` | `test_unadjusted_recovers_known_spend_effects`, `test_holm_applied_within_families_only` | `unadjusted_effects.json`, report §3 | done |
+| Fully interacted regression adjustment, centered covariates, HC1; synthetic validation; side-by-side | `stats/regression.py`, `week2.regression_adjusted` | `tests/test_regression_cuped.py` (recovery of known ATEs, agreement with unadjusted on RCT, coding checks) | `adjusted_effects.json`, report §4 | done |
+| CUPED with historical spend (corr, θ, variance reduction, SE change, before/after); promotion rule | `stats/cuped.py`, `week2.cuped_analysis` | `tests/test_regression_cuped.py::test_cuped_*` | `cuped.json`, report §5 | done (not promoted — ρ ≈ 0) |
+| Stratified bootstrap, predeclared reps/seed/method/failure handling; vs analytical | `week2.bootstrap_spend`, `stats/resampling` | `test_bootstrap_covers_true_effect` | `bootstrap.json`, report §6 | done |
+| Randomization inference preserving arm counts; sharp-null p-values vs asymptotic | `week2.randomization_inference` | `test_randomization_inference_null_vs_effect` | `randomization_inference.json`, report §7 | done |
+| Spend robustness: raw-dollar primary, two-part decomposition (labeled descriptive), winsorized [E], log1p [E] | `week2.spend_robustness` | `test_spend_robustness_decomposition_identity`, `test_decomposition_handles_purchaserless_arms`, `test_winsorized_direction_preserved` | `spend_robustness.json`, report §8; winsorization amendment in AMENDMENTS #1 | done |
+| A/A ≥ 1,000 splits: FP rate, p-value distribution, CI coverage | `week2.aa_calibration` (2,000 reps) | `test_aa_calibration_and_falsification_on_synthetic_null` | `calibration.json`, report §9, figure | done |
+| Shuffled-treatment falsification + negative controls (history, recency) | `week2.falsification_checks` | same | `calibration.json`, report §9 | done |
+| Confirmatory report, metrics.json, primary + secondary + precision + calibration figures, draft decision memo (uniform only) | `week2.main`, `week2.make_figures` | end-to-end determinism (metrics.json bit-identical across runs) | `reports/week2_confirmatory_analysis.md`, `reports/week2_decision_memo.md`, `results/week2/metrics.json`, 4 figures | done |
+| Synthetic known-effect tests for estimators, adjustment, CUPED, bootstrap, RI, Holm, negative controls | test files above + `tests/test_estimators.py`, `tests/test_multiplicity.py` | 104 tests green | — | done |
+| Independent recomputation at strict tolerance | `week2.independent_verification` (scipy Welch + closed forms) | `test_independent_verification_passes_and_matches_truth` | `independent_verification.json` (27/27 within tolerance, max diff 2.6e-18) | done |
+| Traceability + confirmatory/exploratory labels | PLAN_COVERAGE, report §status markers, AMENDMENTS | — | — | done |
+| Boundaries: no uplift learners, no evaluation-set inspection, primary outcome unchanged, no post-hoc models | evaluation split untouched (code never reads `split == 'evaluation'` in week2) | split tests + full-suite green | — | done |
 
 ## Week 3 — heterogeneity, policy learning, decision: planned, not started

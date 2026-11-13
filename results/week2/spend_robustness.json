@@ -1,0 +1,88 @@
+{
+  "primary": "mean spend per assigned customer (raw dollars)",
+  "two_part_decomposition": {
+    "mens_vs_control": {
+      "purchase_probability_delta": 0.006805006519615695,
+      "comparator_mean_spend_among_purchasers": 114.00270491803279,
+      "purchaser_spend_delta": -0.47577607908147,
+      "probability_component": 0.7757891502210373,
+      "conditional_component": -0.005961994326500798,
+      "sum_of_components": 0.7698271558945365,
+      "direct_difference_in_means": 0.7698271558945368,
+      "label": "descriptive mechanism decomposition; conditions on post-treatment purchase and is NOT a total causal effect"
+    },
+    "womens_vs_control": {
+      "purchase_probability_delta": 0.003111057511085258,
+      "comparator_mean_spend_among_purchasers": 114.00270491803279,
+      "purchaser_spend_delta": 7.892056986729116,
+      "probability_component": 0.35466897141928216,
+      "conditional_component": 0.0697432445173144,
+      "sum_of_components": 0.42441221593659656,
+      "direct_difference_in_means": 0.4244122159365967,
+      "label": "descriptive mechanism decomposition; conditions on post-treatment purchase and is NOT a total causal effect"
+    }
+  },
+  "winsorized": {
+    "p99.5": {
+      "cap": 68.3713499999993,
+      "effects": {
+        "mens_vs_control": {
+          "estimate": 0.34443336830537136,
+          "ci_low": 0.24157105450587543,
+          "ci_high": 0.44729568210486725
+        },
+        "womens_vs_control": {
+          "estimate": 0.16967798695887815,
+          "ci_low": 0.07525706858174142,
+          "ci_high": 0.2640989053360149
+        },
+        "mens_vs_womens": {
+          "estimate": 0.1747553813464932,
+          "ci_low": 0.06358195290197871,
+          "ci_high": 0.2859288097910077
+        }
+      }
+    },
+    "p99.9": {
+      "cap": 243.6604900000019,
+      "effects": {
+        "mens_vs_control": {
+          "estimate": 0.6591579535178372,
+          "ci_low": 0.43478741515906577,
+          "ci_high": 0.8835284918766086
+        },
+        "womens_vs_control": {
+          "estimate": 0.3829172644113954,
+          "ci_low": 0.1755931478465231,
+          "ci_high": 0.5902413809762677
+        },
+        "mens_vs_womens": {
+          "estimate": 0.27624068910644184,
+          "ci_low": 0.026406911780222503,
+          "ci_high": 0.5260744664326612
+        }
+      }
+    }
+  },
+  "log1p_transformed": {
+    "mens_vs_control": {
+      "estimate_log1p": 0.02924148647244113,
+      "ci_low": 0.02119490738399625,
+      "ci_high": 0.037288065560886006,
+      "note": "log1p scale; not interpretable as dollars; robustness only"
+    },
+    "womens_vs_control": {
+      "estimate_log1p": 0.014209143517219424,
+      "ci_low": 0.0069029301075667565,
+      "ci_high": 0.021515356926872092,
+      "note": "log1p scale; not interpretable as dollars; robustness only"
+    },
+    "mens_vs_womens": {
+      "estimate_log1p": 0.015032342955221704,
+      "ci_low": 0.006280214171377602,
+      "ci_high": 0.023784471739065807,
+      "note": "log1p scale; not interpretable as dollars; robustness only"
+    }
+  },
+  "primary_remains": "raw-dollar mean spend per assigned customer; transformed/winsorized results are sensitivity checks only"
+}
