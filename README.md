@@ -1,0 +1,77 @@
+# Hillstrom Three-Arm Randomized Email Experiment
+
+A reproducible, plan-governed causal analysis of the MineThatData / IBM
+"Email Analytics" experiment (64,000 customers randomized to **Men's Email**,
+**Women's Email**, or **No Email**), answering one business question:
+
+> Does sending either email produce enough incremental spend to justify
+> a campaign launch — and can personalized targeting beat the best
+> uniform campaign?
+
+Status: **design validation only** (Week 1). No treatment effects have been
+estimated, and no published solutions were consulted at any point in this
+work.
+
+## Repository map
+
+| Path | Contents |
+|---|---|
+| `ANALYSIS_PLAN.md` | Binding pre-analysis plan (§1–§25) |
+| `AMENDMENTS.md` | Amendment log: original vs revised spec, reason, confirmatory/exploratory status |
+| `PLAN_COVERAGE.md` | Plan section → code / test / artifact / status traceability |
+| `src/hillstrom/` | Python package: config, acquisition, data dictionary, DuckDB layer, stats utilities, diagnostics |
+| `sql/` | Immutable raw layer, typed clean layer, frozen split manifest, experiment views, SQL quality gate |
+| `tests/` | pytest suite: statistical correctness on synthetic data + repo contract tests |
+| `data/README.md` | Provenance record and data dictionary (field-level pre-treatment / treatment / post-treatment roles) |
+| `data/raw/` | Checksum-pinned source file (**not** committed to Git) |
+| `data/processed/` | Regenerated DuckDB database (not committed) |
+| `results/` | Machine-readable artifacts and figures |
+| `reports/` | Written reports (design validation, confirmatory analysis, decision memo) |
+| `dashboard/` | Tableau outputs (placeholder; built only in Week 3, compact and decision-oriented) |
+
+## Outcome hierarchy (per ANALYSIS_PLAN.md §5)
+
+1. **Primary:** `spend` per assigned customer (mean dollars, two-week window,
+   all assigned customers including zeros)
+2. **Key secondary:** `visit` site-return rate (not "retention" — that term is
+   reserved for unobserved long-run behavior)
+3. **Secondary:** `conversion` repeat-purchase rate
+4. Descriptive mechanism metrics condition on post-treatment behavior and never
+   replace intention-to-treat outcomes
+
+`visit`, `conversion`, and `spend` are **post-treatment** and are prohibited as
+targeting features, adjustment covariates, and balance diagnostics.
+
+## Reproduction
+
+```bash
+make setup         # venv + pinned dependencies (requirements-lock.txt)
+make acquire       # checksum-verified download (manual fallback in data/README.md)
+make db            # DuckDB layers + SQL quality gate (fails loudly on violations)
+make diagnostics   # randomization diagnostics: SRM, SMD balance, omnibus, propensity falsification
+make test          # full test suite
+make lint          # ruff
+make typecheck     # mypy
+make week1         # db + diagnostics + test + lint + typecheck
+```
+
+Environment: Python 3.11; all fixed seeds live in `src/hillstrom/config.py`
+(`SEEDS`); the development/evaluation split is frozen in
+`sql/030_split.sql` + the `policy_split_manifest` table.
+
+## Current status
+
+- **Week 1 (this release):** repository foundation, data provenance and
+  dictionary, SQL data layer with contract checks, frozen 60/40
+  treatment-stratified policy split, randomization diagnostics, and
+  unit-tested statistical utilities. **No treatment-effect contrasts have
+  been computed, displayed, or discussed.**
+- Week 2: confirmatory experiment analysis — planned, not started.
+- Week 3: heterogeneity and policy evaluation — planned, not started.
+
+## Independence statement
+
+No published solutions, notebooks, or reported treatment effects for this
+dataset were consulted at any point. The raw CSV was retrieved from public
+mirrors and verified byte-identical across three independent copies before
+pinning its SHA-256; only the data file was used, never third-party analysis.

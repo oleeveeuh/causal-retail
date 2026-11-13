@@ -1,0 +1,16 @@
+{
+  "name": "IBM / MineThatData email campaign experiment (Hillstrom dataset)",
+  "original_source": "Kevin Hillstrom, MineThatData 'Email Analytics' 64,000-customer randomized mailing, publicly released 2008 as a free uplift benchmark",
+  "retrieval_date": "2026-11-13",
+  "expected_size_bytes": 3964977,
+  "expected_sha256": "0e5893329d8b93cefecc571777672028290ab69865718020c78c7284f291aece",
+  "expected_row_count": 64000,
+  "redistribution": "Publicly released benchmark dataset, verbatim across public mirrors; kept out of Git as a precaution regardless",
+  "file_name": "hillstrom.csv",
+  "retrieval_mode": "reused verified local file",
+  "resolved_source_url": "(manual download)",
+  "verified_sha256": "0e5893329d8b93cefecc571777672028290ab69865718020c78c7284f291aece",
+  "verified_size_bytes": 3964977,
+  "verified_row_count": 64000,
+  "verification_date": "2026-11-13"
+}

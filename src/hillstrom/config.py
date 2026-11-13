@@ -1,0 +1,121 @@
+"""Central configuration: paths, fixed seeds, dataset contract, and feature roles.
+
+All randomness in the project flows through the seeds defined here. Changing a
+seed changes results and must be recorded in AMENDMENTS.md.
+"""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+DATA_DIR = REPO_ROOT / "data"
+DATA_RAW = DATA_DIR / "raw"
+DATA_PROCESSED = DATA_DIR / "processed"
+RAW_CSV = DATA_RAW / "hillstrom.csv"
+DB_PATH = DATA_PROCESSED / "hillstrom.duckdb"
+RESULTS_DIR = REPO_ROOT / "results"
+REPORTS_DIR = REPO_ROOT / "reports"
+FIGURES_DIR = RESULTS_DIR / "figures"
+SQL_DIR = REPO_ROOT / "sql"
+
+SQL_DIR.mkdir(exist_ok=True)
+for _d in (DATA_RAW, DATA_PROCESSED, RESULTS_DIR, REPORTS_DIR, FIGURES_DIR):
+    _d.mkdir(parents=True, exist_ok=True)
+
+# ---------------------------------------------------------------------------
+# Dataset contract (verified against the pinned source file at acquisition
+# time and at every database load; see data/README.md and results/week1).
+# ---------------------------------------------------------------------------
+
+DATASET: dict[str, str | int] = {
+    "name": "IBM / MineThatData email campaign experiment (Hillstrom dataset)",
+    "original_source": (
+        "Kevin Hillstrom, MineThatData 'Email Analytics' 64,000-customer "
+        "randomized mailing, publicly released 2008 as a free uplift benchmark"
+    ),
+    "retrieval_date": "2026-11-13",
+    "expected_size_bytes": 3_964_977,
+    "expected_sha256": (
+        "0e5893329d8b93cefecc571777672028290ab69865718020c78c7284f291aece"
+    ),
+    "expected_row_count": 64_000,
+    "redistribution": (
+        "Publicly released benchmark dataset, verbatim across public mirrors; "
+        "kept out of Git as a precaution regardless"
+    ),
+}
+
+# Checked in order; each was verified to serve the identical byte sequence.
+MIRRORS = [
+    "https://raw.githubusercontent.com/bilalafzalshafi/hillstrom-email/main/data/raw/hillstrom.csv",
+    "https://raw.githubusercontent.com/yifanl6/hillstrom-email-ab-test/master/data/hillstrom.csv",
+    "https://raw.githubusercontent.com/bilalafzalshafi/hillstrom-email/master/data/raw/hillstrom.csv",
+]
+
+# ---------------------------------------------------------------------------
+# Fixed seeds (all stored here; do not sprinkle literals elsewhere)
+# ---------------------------------------------------------------------------
+
+SEEDS: dict[str, int] = {
+    "split": 20261113,       # 60/40 development/evaluation policy split
+    "diagnostics": 20261113, # propensity falsification CV shuffling
+    # Weeks 2-3 extend this dict in one place only.
+}
+
+SPLIT_DEVELOPMENT_FRACTION = 0.60
+SPLIT_LABEL_DEVELOPMENT = "development"
+SPLIT_LABEL_EVALUATION = "evaluation"
+
+# ---------------------------------------------------------------------------
+# Arm encoding
+# ---------------------------------------------------------------------------
+
+CONTROL_LABEL = "No E-Mail"
+ARM_CODES = {"No E-Mail": 0, "Mens E-Mail": 1, "Womens E-Mail": 2}
+ARM_LABELS = {0: "No E-Mail", 1: "Mens E-Mail", 2: "Womens E-Mail"}
+EXPECTED_ARM_PROPORTIONS = {"No E-Mail": 1 / 3, "Mens E-Mail": 1 / 3, "Womens E-Mail": 1 / 3}
+
+# ---------------------------------------------------------------------------
+# Field roles (see data/README.md data dictionary; enforced by tests)
+# ---------------------------------------------------------------------------
+
+IDENTIFIERS = ["customer_id"]
+
+#: Measured before/at assignment; usable as adjustment and targeting features.
+PRE_TREATMENT_COVARIATES = [
+    "recency",
+    "history",
+    "mens",
+    "womens",
+    "newbie",
+    "channel",
+    "zip_code",
+]
+
+#: Assigned arm.
+TREATMENT = "segment"
+
+#: Outcomes of the experiment; downstream of assignment. NEVER usable as
+#: targeting features, adjustment covariates, or balance diagnostics.
+POST_TREATMENT_OUTCOMES = ["visit", "conversion", "spend"]
+
+#: Analytical encodings derived from pre-treatment fields.
+DERIVED_PRE_TREATMENT = ["history_segment", "history_segment_code", "arm_code"]
+DERIVED_OTHER = ["split"]
+
+#: Enforced policy feature set: pre-treatment covariates only, by contract.
+POLICY_FEATURES = list(PRE_TREATMENT_COVARIATES)
+
+NUMERIC_COVARIATES = ["recency", "history"]
+BINARY_COVARIATES = ["mens", "womens", "newbie"]
+CATEGORICAL_COVARIATES = {
+    "channel": ["channel_web", "channel_multichannel"],   # reference: Phone
+    "zip_code": ["zip_urban", "zip_rural"],               # reference: Surburban (sic)
+}
+
+QUALITY_RESULTS_TABLE = "data_quality_results"
+SPLIT_MANIFEST_TABLE = "policy_split_manifest"
+CLEAN_TABLE = "clean_customers"
+RAW_TABLE = "raw_hillstrom"
+EXPERIMENT_VIEW = "v_experiment_analysis"

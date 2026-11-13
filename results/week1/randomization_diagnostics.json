@@ -1,0 +1,179 @@
+{
+  "n_customers": 64000,
+  "sample_ratio_mismatch": {
+    "observed": {
+      "No E-Mail": 21306,
+      "Mens E-Mail": 21307,
+      "Womens E-Mail": 21387
+    },
+    "expected_proportions": {
+      "No E-Mail": 0.3333333333333333,
+      "Mens E-Mail": 0.3333333333333333,
+      "Womens E-Mail": 0.3333333333333333
+    },
+    "chi2": 0.20253125000000002,
+    "df": 2,
+    "p_value": 0.9036929575604196,
+    "pass": true
+  },
+  "smd": [
+    {
+      "covariate": "recency",
+      "arm": "Mens E-Mail",
+      "n_treatment": 21307,
+      "n_control": 21306,
+      "smd": 0.006831532454259954
+    },
+    {
+      "covariate": "recency",
+      "arm": "Womens E-Mail",
+      "n_treatment": 21387,
+      "n_control": 21306,
+      "smd": 0.005180013205688683
+    },
+    {
+      "covariate": "history",
+      "arm": "Mens E-Mail",
+      "n_treatment": 21307,
+      "n_control": 21306,
+      "smd": 0.007612868321542392
+    },
+    {
+      "covariate": "history",
+      "arm": "Womens E-Mail",
+      "n_treatment": 21387,
+      "n_control": 21306,
+      "smd": 0.006510722458553667
+    },
+    {
+      "covariate": "mens",
+      "arm": "Mens E-Mail",
+      "n_treatment": 21307,
+      "n_control": 21306,
+      "smd": -0.004582325637487962
+    },
+    {
+      "covariate": "mens",
+      "arm": "Womens E-Mail",
+      "n_treatment": 21387,
+      "n_control": 21306,
+      "smd": -0.008630731202832915
+    },
+    {
+      "covariate": "womens",
+      "arm": "Mens E-Mail",
+      "n_treatment": 21307,
+      "n_control": 21306,
+      "smd": 0.0075889296918871425
+    },
+    {
+      "covariate": "womens",
+      "arm": "Womens E-Mail",
+      "n_treatment": 21387,
+      "n_control": 21306,
+      "smd": 0.004946313992582152
+    },
+    {
+      "covariate": "newbie",
+      "arm": "Mens E-Mail",
+      "n_treatment": 21307,
+      "n_control": 21306,
+      "smd": -0.0008918953696535326
+    },
+    {
+      "covariate": "newbie",
+      "arm": "Womens E-Mail",
+      "n_treatment": 21387,
+      "n_control": 21306,
+      "smd": 0.00255670091407956
+    },
+    {
+      "covariate": "channel_web",
+      "arm": "Mens E-Mail",
+      "n_treatment": 21307,
+      "n_control": 21306,
+      "smd": 0.0110135883544283
+    },
+    {
+      "covariate": "channel_web",
+      "arm": "Womens E-Mail",
+      "n_treatment": 21387,
+      "n_control": 21306,
+      "smd": -0.005147863897421753
+    },
+    {
+      "covariate": "channel_multichannel",
+      "arm": "Mens E-Mail",
+      "n_treatment": 21307,
+      "n_control": 21306,
+      "smd": -0.004181536419632754
+    },
+    {
+      "covariate": "channel_multichannel",
+      "arm": "Womens E-Mail",
+      "n_treatment": 21387,
+      "n_control": 21306,
+      "smd": -0.00528289712504171
+    },
+    {
+      "covariate": "zip_urban",
+      "arm": "Mens E-Mail",
+      "n_treatment": 21307,
+      "n_control": 21306,
+      "smd": 0.0019722315768513645
+    },
+    {
+      "covariate": "zip_urban",
+      "arm": "Womens E-Mail",
+      "n_treatment": 21387,
+      "n_control": 21306,
+      "smd": -0.0017628666291550237
+    },
+    {
+      "covariate": "zip_rural",
+      "arm": "Mens E-Mail",
+      "n_treatment": 21307,
+      "n_control": 21306,
+      "smd": 0.01365900039927897
+    },
+    {
+      "covariate": "zip_rural",
+      "arm": "Womens E-Mail",
+      "n_treatment": 21387,
+      "n_control": 21306,
+      "smd": 0.00395850560137286
+    }
+  ],
+  "smd_max_abs_per_arm": {
+    "Mens E-Mail": 0.01365900039927897,
+    "Womens E-Mail": 0.008630731202832915
+  },
+  "omnibus_balance": {
+    "loglik_full": -70305.52388309818,
+    "loglik_null": -70311.08570299392,
+    "lrt_chi2": 11.123639791476307,
+    "df": 18,
+    "p_value": 0.8890364225273077,
+    "n_features": 9,
+    "n_classes": 3
+  },
+  "propensity_falsification": {
+    "cv_folds": 5,
+    "per_class_auc_ovr": {
+      "No E-Mail": 0.4920044296856415,
+      "Mens E-Mail": 0.49936970389272506,
+      "Womens E-Mail": 0.49785021791139394
+    },
+    "macro_auc_ovr": 0.4964081171632535,
+    "accuracy": 0.330765625,
+    "chance_accuracy": 0.3333333333333333
+  },
+  "balance_threshold": 0.1,
+  "interpretation": {
+    "srm_pass": true,
+    "all_smd_below_threshold": true,
+    "omnibus_pass": true,
+    "falsification_pass": true
+  },
+  "note": "Design validation only. No treatment contrasts estimated. Balance results do not select adjustment variables; adjustment remains prespecified per ANALYSIS_PLAN.md sections 9 and 11."
+}

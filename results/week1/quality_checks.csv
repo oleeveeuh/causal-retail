@@ -1,0 +1,25 @@
+check_id,check_name,category,severity,status,detail,failure_rows
+001,raw_row_count_matches_contract,row_count,ERROR,PASS,"raw rows = 64000, expected = 64000",0
+002,clean_row_count_matches_raw,row_count,ERROR,PASS,"clean rows = 64000, raw rows = 64000",0
+003,customer_id_unique,unit_of_observation,ERROR,PASS,"rows = 64000, distinct customer_id = 64000",0
+004,no_missing_values,missingness,ERROR,PASS,null cells across all clean columns (must be 0),0
+005,field_count_after_normalization,parse_integrity,ERROR,PASS,lines whose comma count != 11 after label normalization,0
+006,treatment_labels_valid,treatment_domain,ERROR,PASS,count(segment NOT IN (No E-Mail / Mens E-Mail / Womens E-Mail)),0
+007,arm_code_mapping_complete,treatment_domain,ERROR,PASS,rows where arm_code IS NULL,0
+008,visit_binary,outcome_domain,ERROR,PASS,"rows where visit not in {0,1}",0
+009,conversion_binary,outcome_domain,ERROR,PASS,"rows where conversion not in {0,1}",0
+010,spend_nonnegative,outcome_domain,ERROR,PASS,rows where spend < 0,0
+011,recency_valid_range,covariate_domain,ERROR,PASS,"rows where recency not in [1,12]",0
+012,history_valid_range,covariate_domain,ERROR,PASS,rows where history <= 0 or > 3500,0
+013,category_flags_binary,covariate_domain,ERROR,PASS,"rows where mens or womens not in {0,1}",0
+014,category_coverage_nonzero,cross_field,ERROR,PASS,rows where mens = 0 AND womens = 0,0
+015,channel_labels_valid,covariate_domain,ERROR,PASS,count(channel NOT IN (Phone / Web / Multichannel)),0
+016,zip_labels_valid,covariate_domain,ERROR,PASS,count(zip_code NOT IN (Surburban / Urban / Rural)),0
+017,history_bin_consistent_with_history,cross_field,ERROR,PASS,rows where history_segment_code disagrees with history value bins,0
+018,conversion_implies_visit,cross_field,ERROR,PASS,rows where conversion = 1 AND visit = 0,0
+019,spend_conversion_consistent,cross_field,ERROR,PASS,rows where (spend > 0) != (conversion = 1),0
+020,arm_counts_balanced,randomization,ERROR,PASS,arms whose count deviates from n/3 by more than 1% of n,0
+021,split_manifest_covers_all,split_integrity,ERROR,PASS,customers without a manifest row (or manifest rows without a customer),0
+022,split_manifest_unique,split_integrity,ERROR,PASS,customer_ids appearing more than once in the manifest,0
+023,split_stratified_60_40,split_integrity,ERROR,PASS,arms whose development share deviates from 0.6 by more than 0.005,0
+024,split_labels_valid,split_integrity,ERROR,PASS,count(split NOT IN (development / evaluation)),0

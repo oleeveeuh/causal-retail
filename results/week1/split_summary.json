@@ -1,0 +1,39 @@
+{
+  "Mens E-Mail": {
+    "development": {
+      "n": 12784
+    },
+    "evaluation": {
+      "n": 8523
+    }
+  },
+  "No E-Mail": {
+    "development": {
+      "n": 12783
+    },
+    "evaluation": {
+      "n": 8523
+    }
+  },
+  "Womens E-Mail": {
+    "development": {
+      "n": 12832
+    },
+    "evaluation": {
+      "n": 8555
+    }
+  },
+  "__total__": {
+    "development": {
+      "n": 38399
+    },
+    "evaluation": {
+      "n": 25601
+    }
+  },
+  "__expected_arm_proportions__": {
+    "No E-Mail": 0.333333,
+    "Mens E-Mail": 0.333333,
+    "Womens E-Mail": 0.333333
+  }
+}

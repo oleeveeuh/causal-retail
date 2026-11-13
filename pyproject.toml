@@ -1,0 +1,57 @@
+[project]
+name = "hillstrom-email-experiment"
+version = "0.1.0"
+description = "Hillstrom three-arm randomized email experiment: design validation, confirmatory causal analysis, and policy evaluation"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Olivialiau" }]
+dependencies = [
+    "duckdb==2.0.0",
+    "numpy==2.4.6",
+    "pandas==3.1.1",
+    "scipy==1.17.1",
+    "scikit-learn==1.9.1",
+    "statsmodels==0.15.0",
+    "matplotlib==3.11.2",
+    "pyarrow==26.0.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==9.2.0",
+    "pytest-cov==7.1.0",
+    "ruff>=0.6",
+    "mypy>=1.10",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B"]
+ignore = [
+    "N803", # statistical arguments legitimately use short lowercase names (y, n, x)
+    "N806", # local variables in math-heavy code use uppercase (Y, X)
+]
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+check_untyped_defs = true
+warn_unused_ignores = false
+exclude = ["results", "reports", "data"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"

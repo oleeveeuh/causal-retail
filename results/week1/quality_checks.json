@@ -1,0 +1,218 @@
+[
+  {
+    "check_id":"001",
+    "check_name":"raw_row_count_matches_contract",
+    "category":"row_count",
+    "severity":"ERROR",
+    "status":"PASS",
+    "detail":"raw rows = 64000, expected = 64000",
+    "failure_rows":0
+  },
+  {
+    "check_id":"002",
+    "check_name":"clean_row_count_matches_raw",
+    "category":"row_count",
+    "severity":"ERROR",
+    "status":"PASS",
+    "detail":"clean rows = 64000, raw rows = 64000",
+    "failure_rows":0
+  },
+  {
+    "check_id":"003",
+    "check_name":"customer_id_unique",
+    "category":"unit_of_observation",
+    "severity":"ERROR",
+    "status":"PASS",
+    "detail":"rows = 64000, distinct customer_id = 64000",
+    "failure_rows":0
+  },
+  {
+    "check_id":"004",
+    "check_name":"no_missing_values",
+    "category":"missingness",
+    "severity":"ERROR",
+    "status":"PASS",
+    "detail":"null cells across all clean columns (must be 0)",
+    "failure_rows":0
+  },
+  {
+    "check_id":"005",
+    "check_name":"field_count_after_normalization",
+    "category":"parse_integrity",
+    "severity":"ERROR",
+    "status":"PASS",
+    "detail":"lines whose comma count != 11 after label normalization",
+    "failure_rows":0
+  },
+  {
+    "check_id":"006",
+    "check_name":"treatment_labels_valid",
+    "category":"treatment_domain",
+    "severity":"ERROR",
+    "status":"PASS",
+    "detail":"count(segment NOT IN (No E-Mail \/ Mens E-Mail \/ Womens E-Mail))",
+    "failure_rows":0
+  },
+  {
+    "check_id":"007",
+    "check_name":"arm_code_mapping_complete",
+    "category":"treatment_domain",
+    "severity":"ERROR",
+    "status":"PASS",
+    "detail":"rows where arm_code IS NULL",
+    "failure_rows":0
+  },
+  {
+    "check_id":"008",
+    "check_name":"visit_binary",
+    "category":"outcome_domain",
+    "severity":"ERROR",
+    "status":"PASS",
+    "detail":"rows where visit not in {0,1}",
+    "failure_rows":0
+  },
+  {
+    "check_id":"009",
+    "check_name":"conversion_binary",
+    "category":"outcome_domain",
+    "severity":"ERROR",
+    "status":"PASS",
+    "detail":"rows where conversion not in {0,1}",
+    "failure_rows":0
+  },
+  {
+    "check_id":"010",
+    "check_name":"spend_nonnegative",
+    "category":"outcome_domain",
+    "severity":"ERROR",
+    "status":"PASS",
+    "detail":"rows where spend < 0",
+    "failure_rows":0
+  },
+  {
+    "check_id":"011",
+    "check_name":"recency_valid_range",
+    "category":"covariate_domain",
+    "severity":"ERROR",
+    "status":"PASS",
+    "detail":"rows where recency not in [1,12]",
+    "failure_rows":0
+  },
+  {
+    "check_id":"012",
+    "check_name":"history_valid_range",
+    "category":"covariate_domain",
+    "severity":"ERROR",
+    "status":"PASS",
+    "detail":"rows where history <= 0 or > 3500",
+    "failure_rows":0
+  },
+  {
+    "check_id":"013",
+    "check_name":"category_flags_binary",
+    "category":"covariate_domain",
+    "severity":"ERROR",
+    "status":"PASS",
+    "detail":"rows where mens or womens not in {0,1}",
+    "failure_rows":0
+  },
+  {
+    "check_id":"014",
+    "check_name":"category_coverage_nonzero",
+    "category":"cross_field",
+    "severity":"ERROR",
+    "status":"PASS",
+    "detail":"rows where mens = 0 AND womens = 0",
+    "failure_rows":0
+  },
+  {
+    "check_id":"015",
+    "check_name":"channel_labels_valid",
+    "category":"covariate_domain",
+    "severity":"ERROR",
+    "status":"PASS",
+    "detail":"count(channel NOT IN (Phone \/ Web \/ Multichannel))",
+    "failure_rows":0
+  },
+  {
+    "check_id":"016",
+    "check_name":"zip_labels_valid",
+    "category":"covariate_domain",
+    "severity":"ERROR",
+    "status":"PASS",
+    "detail":"count(zip_code NOT IN (Surburban \/ Urban \/ Rural))",
+    "failure_rows":0
+  },
+  {
+    "check_id":"017",
+    "check_name":"history_bin_consistent_with_history",
+    "category":"cross_field",
+    "severity":"ERROR",
+    "status":"PASS",
+    "detail":"rows where history_segment_code disagrees with history value bins",
+    "failure_rows":0
+  },
+  {
+    "check_id":"018",
+    "check_name":"conversion_implies_visit",
+    "category":"cross_field",
+    "severity":"ERROR",
+    "status":"PASS",
+    "detail":"rows where conversion = 1 AND visit = 0",
+    "failure_rows":0
+  },
+  {
+    "check_id":"019",
+    "check_name":"spend_conversion_consistent",
+    "category":"cross_field",
+    "severity":"ERROR",
+    "status":"PASS",
+    "detail":"rows where (spend > 0) != (conversion = 1)",
+    "failure_rows":0
+  },
+  {
+    "check_id":"020",
+    "check_name":"arm_counts_balanced",
+    "category":"randomization",
+    "severity":"ERROR",
+    "status":"PASS",
+    "detail":"arms whose count deviates from n\/3 by more than 1% of n",
+    "failure_rows":0
+  },
+  {
+    "check_id":"021",
+    "check_name":"split_manifest_covers_all",
+    "category":"split_integrity",
+    "severity":"ERROR",
+    "status":"PASS",
+    "detail":"customers without a manifest row (or manifest rows without a customer)",
+    "failure_rows":0
+  },
+  {
+    "check_id":"022",
+    "check_name":"split_manifest_unique",
+    "category":"split_integrity",
+    "severity":"ERROR",
+    "status":"PASS",
+    "detail":"customer_ids appearing more than once in the manifest",
+    "failure_rows":0
+  },
+  {
+    "check_id":"023",
+    "check_name":"split_stratified_60_40",
+    "category":"split_integrity",
+    "severity":"ERROR",
+    "status":"PASS",
+    "detail":"arms whose development share deviates from 0.6 by more than 0.005",
+    "failure_rows":0
+  },
+  {
+    "check_id":"024",
+    "check_name":"split_labels_valid",
+    "category":"split_integrity",
+    "severity":"ERROR",
+    "status":"PASS",
+    "detail":"count(split NOT IN (development \/ evaluation))",
+    "failure_rows":0
+  }
+]
