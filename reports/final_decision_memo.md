@@ -2,8 +2,9 @@
 
 **To:** Product / Marketing leadership
 **Re:** Hillstrom email experiment — launch decision and personalization evaluation
-**Recommendation in one line:** Send **Men's Email** to the full recently-active
-list; **do not personalize** — targeting failed the prespecified evidence gate.
+**Recommendation in one line:** Send **Men's Email** to the recently active list;
+**do not deploy the tested uplift models** — neither showed a resolved held-out
+advantage over CATE-ranked single-message targeting.
 
 ## The decision
 
@@ -20,9 +21,10 @@ list; **do not personalize** — targeting failed the prespecified evidence gate
   incremental spend per customer over two weeks** (95% CI +$0.49 to +$1.05;
   multiplicity-adjusted p < 0.0001) versus no email. Visits (+7.7pp) and repeat
   purchases (+0.7pp) rose too.
-- Under a 10,000-recipient capacity, holding Men's Email out on held-out data
-  produced **+$0.38 incremental spend per assigned customer** (CI +$0.06 to +$0.67)
-  versus sending nothing — about **+$0.97 per treated recipient**.
+- Under a 10,000-recipient capacity, sending Men's Email to the CATE-ranked top
+  10,000 in held-out evaluation produced **+$0.38 incremental spend per assigned
+  customer** (CI +$0.06 to +$0.67) versus sending nothing — about **+$0.97 per
+  treated recipient**.
 - Both emails' effects passed A/A calibration, negative controls, and
   falsification checks; results were independently recomputed to machine precision.
 

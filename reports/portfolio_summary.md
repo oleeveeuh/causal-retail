@@ -4,10 +4,10 @@ Verified-metrics-only draft (every number below traces to `results/*/metrics.jso
 
 ## Project description
 
-**Causal inference for email marketing: from pre-registered design to a launch
+**Causal inference for email marketing: from pre-specified design to a launch
 decision.** Planned and executed a complete plan-governed causal analysis of the
 64,000-customer Hillstrom three-arm randomized email experiment (SQL/DuckDB data
-layers with a 24-check quality gate; randomization diagnostics; pre-registered
+layers with a 24-check quality gate; randomization diagnostics; pre-specified
 confirmatory ITT estimation with family-wise multiplicity control; bootstrap and
 randomization inference; A/A calibration and falsification suites; honest sample
 splitting with frozen policy manifests; T-/X-learner uplift modeling with IPW and
@@ -18,7 +18,7 @@ decision, with every claim traceable to machine-readable artifacts.
 
 ## Résumé bullets
 
-- Designed and executed a pre-registered causal analysis of a 64,000-customer
+- Designed and executed a pre-specified causal analysis of a 64,000-customer
   randomized email experiment; estimated multiplicity-controlled treatment effects
   (+$0.77/customer incremental spend for the winning arm, 95% CI +$0.49…+$1.05,
   Holm p < 0.0001) validated by 2,000-split A/A calibration (empirical

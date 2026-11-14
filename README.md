@@ -9,10 +9,10 @@ A reproducible, plan-governed causal analysis of the MineThatData / IBM
 > uniform campaign?
 
 Status: **complete (Weeks 1–3).** Design validated; confirmatory contrasts
-estimated under the frozen plan; personalization evaluated on a single-use
-held-out split and **refused by the declared gate criteria** (AMENDMENTS #3
-documents a post-audit protocol caveat: the gate selected the better of two
-learners on held-out results — the refusal is robust because both learners fail
+estimated under the frozen plan; two frozen uplift learners evaluated on a
+single-use held-out split and **deployment refused** (AMENDMENTS #3 documents
+a post-audit protocol caveat: the gate selected the better of two learners on
+held-out results — the refusal is robust because both learners fail
 independently); final recommendation: **uniform Men's Email campaign** (see
 `reports/final_decision_memo.md`). No published solutions were consulted at any
 point in this work.
