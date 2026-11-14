@@ -11,9 +11,9 @@ layers with a 24-check quality gate; randomization diagnostics; pre-registered
 confirmatory ITT estimation with family-wise multiplicity control; bootstrap and
 randomization inference; A/A calibration and falsification suites; honest sample
 splitting with frozen policy manifests; T-/X-learner uplift modeling with IPW and
-doubly-robust off-policy evaluation; a prespecified personalization gate; and
+doubly-robust off-policy evaluation; a declared personalization gate; and
 cost/margin sensitivity for the business decision). The analysis correctly refused
-personalization on held-out evidence and supported a uniform-campaign launch
+uplift-model deployment on held-out evidence and supported a uniform-campaign launch
 decision, with every claim traceable to machine-readable artifacts.
 
 ## Résumé bullets
@@ -26,9 +26,12 @@ decision, with every claim traceable to machine-readable artifacts.
   machine precision (max diff 2.6e-18).
 - Built the offline policy-evaluation layer — frozen manifests, cross-fitted
   doubly-robust estimators with known propensities, stratified bootstrap CIs — and
-  applied a prespecified adoption gate that correctly refused uplift-model
-  personalization (held-out advantage +$0.002, CI spanning zero, miscalibrated
-  scores), preventing an unsupported targeting launch.
+  applied declared adoption criteria that refused uplift-model deployment
+  (held-out advantage +$0.002 for the X-learner and −$0.018 for the T-learner, both
+  CIs spanning zero, miscalibrated scores), preventing an unsupported targeting
+  launch. Post-audit review documented gate-protocol caveats (AMENDMENTS #3: the
+  gate selected the better of two learners on held-out results; the refusal is
+  robust to it) — the audit trail itself is part of the deliverable.
 
 ## Methods list
 

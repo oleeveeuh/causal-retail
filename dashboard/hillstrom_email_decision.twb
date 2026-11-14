@@ -1,0 +1,68 @@
+<?xml version='1.0' encoding='utf-8' ?>
+
+<!--
+  Hillstrom email experiment - decision workbook skeleton (plan §23.9).
+  Authored directly from the contract-checked extracts in
+  results/week3/extracts/ (see tests/test_tableau_workbook.py and
+  tests/test_extract_contract.py).
+
+  STATUS: SKELETON. This workbook has NOT been rendered or validated in
+  Tableau (no Tableau in the build environment). Open it in Tableau, allow
+  the text-file data sources to refresh against the extract CSVs, then bind
+  fields to finish the compact, decision-oriented dashboard. Multiple
+  redundant dashboards remain explicitly out of scope (ANALYSIS_PLAN.md §25).
+-->
+<workbook source-build='2021.4.0' source-platform='win' version='18.1' xmlns:user='http://www.tableausoftware.com/xml/user'>
+
+  <preferences>
+    <preference name='AutomaticUpdates' value='false' />
+    <preference name='Prompt-on-Customize' value='true' />
+  </preferences>
+
+  <!-- One text-file data source per contract-checked extract. Relative
+       paths are resolved from this workbook's directory (dashboard/). -->
+  <datasources>
+    <datasource caption='Experiment overview' name='textfile.experiment_overview'>
+      <connection class='textfile' directory='../results/week3/extracts' filename='experiment_overview.csv' validate='no' clean='yes' header='yes' locale='en_US' />
+    </datasource>
+    <datasource caption='Treatment effects' name='textfile.treatment_effects'>
+      <connection class='textfile' directory='../results/week3/extracts' filename='treatment_effects.csv' validate='no' clean='yes' header='yes' locale='en_US' />
+    </datasource>
+    <datasource caption='Outcome hierarchy' name='textfile.outcome_hierarchy'>
+      <connection class='textfile' directory='../results/week3/extracts' filename='outcome_hierarchy.csv' validate='no' clean='yes' header='yes' locale='en_US' />
+    </datasource>
+    <datasource caption='Segment effects' name='textfile.segment_effects'>
+      <connection class='textfile' directory='../results/week3/extracts' filename='segment_effects.csv' validate='no' clean='yes' header='yes' locale='en_US' />
+    </datasource>
+    <datasource caption='Policy comparison' name='textfile.policy_comparison'>
+      <connection class='textfile' directory='../results/week3/extracts' filename='policy_comparison.csv' validate='no' clean='yes' header='yes' locale='en_US' />
+    </datasource>
+    <datasource caption='Uplift calibration' name='textfile.calibration'>
+      <connection class='textfile' directory='../results/week3/extracts' filename='calibration.csv' validate='no' clean='yes' header='yes' locale='en_US' />
+    </datasource>
+    <datasource caption='Cost sensitivity' name='textfile.cost_sensitivity'>
+      <connection class='textfile' directory='../results/week3/extracts' filename='cost_sensitivity.csv' validate='no' clean='yes' header='yes' locale='en_US' />
+    </datasource>
+  </datasources>
+
+  <windows source-height='30'>
+    <window class='worksheet' name='Experiment overview' />
+    <window class='worksheet' name='Treatment effects' />
+    <window class='worksheet' name='Outcome hierarchy' />
+    <window class='worksheet' name='Segment effects' />
+    <window class='worksheet' name='Policy comparison' />
+    <window class='worksheet' name='Uplift calibration' />
+    <window class='worksheet' name='Cost sensitivity' />
+  </windows>
+
+  <worksheets>
+    <worksheet name='Experiment overview' />
+    <worksheet name='Treatment effects' />
+    <worksheet name='Outcome hierarchy' />
+    <worksheet name='Segment effects' />
+    <worksheet name='Policy comparison' />
+    <worksheet name='Uplift calibration' />
+    <worksheet name='Cost sensitivity' />
+  </worksheets>
+
+</workbook>

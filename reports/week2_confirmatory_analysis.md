@@ -17,14 +17,14 @@ were rendered; plan §10 left them unspecified — AMENDMENTS #2): **$1.00 spend
 
 | Outcome | MDE (native) | MDE per 1,000 | Practical threshold | Powered for threshold? |
 |---|---|---|---|---|
-| Spend | $0.315/customer | $315 | $1.00 | No |
-| Visit | 0.84pp | 8.4 | 1.0pp | No (marginally below) |
-| Conversion | 0.20pp | 2.0 | 0.5pp | No |
+| Spend | $0.315/customer | $315 | $1.00 | Yes |
+| Visit | 0.84pp | 8.4 | 1.0pp | Yes |
+| Conversion | 0.20pp | 2.0 | 0.5pp | Yes |
 
-The design resolves effects ≥ ~$0.32/customer but would *not* reliably detect effects
-at the declared practical thresholds. Low power for conversion means unresolved
-conversion effects are **unresolved evidence, not proof of no effect** (§10). No
-retrospective power was computed.
+Each MDE sits below its declared practical threshold, so the experiment *was* powered
+to detect effects at every declared threshold (a $1.00 spend effect, for example, is
+~8.9 SEs from null). Observed effects smaller than an MDE would remain **unresolved
+evidence, not proof of no effect** (§10). No retrospective power was computed.
 
 ## 2. Arm-level summaries (context, not contrasts) [C]
 
@@ -45,7 +45,7 @@ Holm-corrected within each family (spend family m=3; secondary family m=6), two-
 |---|---|---|---|---|---|
 | Mens − Control | **+$0.770** | [0.485, 1.055] | +$770 | +118% | < 0.0001 |
 | Womens − Control | **+$0.424** | [0.169, 0.680] | +$424 | +65% | 0.0023 |
-| Mens − Womens | **+$0.345** | [0.033, 0.658] | +$345 | +53% of Womens | 0.031 |
+| Mens − Womens | **+$0.345** | [0.033, 0.658] | +$345 | +32% of Womens | 0.031 |
 
 ### Secondary family — visit rate (key secondary)
 
@@ -53,7 +53,7 @@ Holm-corrected within each family (spend family m=3; secondary family m=6), two-
 |---|---|---|---|---|---|
 | Mens − Control | +7.66 | [7.00, 8.32] | +77 visits | +72% | < 0.0001 |
 | Womens − Control | +4.52 | [3.89, 5.16] | +45 | +43% | < 0.0001 |
-| Mens − Womens | +3.14 | [2.43, 3.84] | +31 | +29% | < 0.0001 |
+| Mens − Womens | +3.14 | [2.43, 3.84] | +31 | +21% of Womens | < 0.0001 |
 
 ### Secondary family — conversion (repeat-purchase) rate
 
@@ -61,7 +61,7 @@ Holm-corrected within each family (spend family m=3; secondary family m=6), two-
 |---|---|---|---|---|---|
 | Mens − Control | +0.68 | [0.50, 0.86] | +6.8 | +119% | < 0.0001 |
 | Womens − Control | +0.31 | [0.15, 0.47] | +3.1 | +54% | 0.0003 |
-| Mens − Womens | +0.37 | [0.17, 0.56] | +3.7 | +64% | 0.0003 |
+| Mens − Womens | +0.37 | [0.17, 0.56] | +3.7 | +42% of Womens | 0.0003 |
 
 **Reading (plan §22 decision matrix):** spend effect positive and resolved **and**
 site-return effect positive and resolved for both emails ⇒ **strong launch evidence**,

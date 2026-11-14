@@ -89,9 +89,13 @@ bootstrap CIs):
 | T-learner (cap) | 1.073 | [0.767, 1.416] | +0.360 | 8.7 | 8,524 |
 | X-learner (cap) | 1.092 | [0.771, 1.441] | +0.380 | 8.4 | 8,518 |
 
-Best-uniform (dev-selected = Mens) treats its top 10,000 with Mens Email. The
-X-learner allocates 67.6% Mens / 32.4% Womens among its treated. Incremental
-conversions per 1,000 assigned customers: Mens-all +3.8 vs no-email.
+Best-uniform (dev-selected = Mens) treats its top 10,000 with Mens Email. **All
+capacity-constrained arms — including the "uniform" ones — rank recipients by the
+T-learner's CATE for that arm** (`policies.py`), so the held-out comparison is
+*two-arm personalized selection vs CATE-ranked single-message targeting*, not
+personalization vs a genuinely uniform campaign. The X-learner allocates 67.6%
+Mens / 32.4% Womens among its treated. Incremental conversions per 1,000 assigned
+customers: Mens-all +3.8 vs no-email.
 
 **Development stability (dev-only, never used for reselection)** [C]: learners beat
 uniform in 100% of 20 subsamples + 3 alternative dev-split seeds on *development*
@@ -107,7 +111,7 @@ calibration by decile is poor (predicted vs observed Spearman 0.32; 4/9 adjacent
 bands monotone; highest-predicted band observed +1.41 vs +2.61 predicted). Ranking
 metrics do not override the unsupported held-out policy-value difference (§17/§18).
 
-## 8. Personalization gate (plan §19, applied verbatim) [C]
+## 8. Personalization gate (plan §19 thresholds; see AMENDMENTS #3) [C/E]
 
 Best learner (X-learner) vs best uniform:
 
@@ -121,16 +125,29 @@ Best learner (X-learner) vs best uniform:
 | Direction stable under subsampling | 100% ≥ 80% (dev) | ✓ |
 | Cost sensitivity supports value | LCL −0.25 × 20% − $0.05 < 0 | **✗** |
 
-**Gate: FAIL (3 of 7 criteria). Decision: refuse personalization.** The plan's
-fallback applies: recommend the best supported uniform policy — **Men's Email**.
+**Protocol caveats (AMENDMENTS #3, found in post-audit review):** the gate's
+candidate was selected *by* the held-out DR value — so its interval does not correct
+for max-of-two selection — one criterion (subgroups) always used T-learner
+differences, and the stability criterion counted the per-rep winner of either
+learner. The gate is therefore an exploratory decision rule, not a clean
+prespecified single-candidate confirmatory test. The refusal is robust to this:
+**both** learners fail the precision criterion independently (T −$0.018,
+CI [−$0.247, +$0.230]; X +$0.002, CI [−$0.249, +$0.272]) and calibration fails for
+both (Spearman 0.39 / 0.32 vs ≥ 0.50). Contract tests for the corrected protocol:
+`tests/test_gate_coherence.py`.
+
+**Gate: FAIL (3 of 7 criteria). Decision: refuse deployment of the uplift models.**
+The plan's fallback applies: recommend the best supported policy — **Men's Email**
+(CATE-ranked at capacity; full-send uniform at no capacity constraint).
 
 ## 9. Cost and margin sensitivity [C, assumed economics]
 
 Net value = incremental spend × margin − contact cost × treated share. Margins
 {0.20–0.50}, costs {$0.05–$0.50}, capacities {10k, 20k, 64k} — 48 scenarios. The
 preferred policy is Mens-uniform or a learner policy in 31/48 scenarios; **no-email
-is preferred in 17/48**, all at margin ≤ 0.20 with cost ≥ $0.25 (pessimistic
-economics). At the central scenario (30% margin, $0.10 cost): Mens-uniform nets
+is preferred in 17/48**, always with contact cost ≥ $0.25 — 12 of them at $0.50
+(every margin tested), the other 5 at $0.25 with margins ≤ 0.30. At the central
+scenario (30% margin, $0.10 cost): Mens-uniform nets
 +$0.075/customer (10k capacity). Break-even for Mens-uniform: contact cost $0.29 at
 30% margin, or margin 10.4% at $0.10 cost. Because learner and uniform differences
 are within noise, the **recommendation does not change across scenarios where any
@@ -139,10 +156,14 @@ dominated. Assumptions are scenario parameters, not observed profit; no ROI clai
 
 ## 10. Final decision
 
-**Launch Men's Email as a uniform campaign to the recently-active customer base;
-do not personalize.** Personalization failed the prespecified gate on precision
-(paired-difference LCL), calibration, and cost-support criteria; the refusal is a
-valid, evidence-based finding.
+**Launch Men's Email to the recently-active customer base; do not deploy the uplift
+models.** Corrected finding: *neither frozen uplift learner showed a resolved
+held-out advantage over the capacity-constrained single-message (CATE-ranked)
+targeting policy* — T-learner −$0.018 [−$0.247, +$0.230], X-learner +$0.002
+[−$0.249, +$0.272] — and uplift calibration failed for both (Spearman 0.32–0.39).
+Deployment is refused (AMENDMENTS #3 documents gate-protocol caveats; the refusal
+does not depend on them). The full-sample randomized result independently supports
+Men's Email as the strongest average effect (§3).
 
 ## 11. Limitations
 
@@ -160,5 +181,8 @@ valid, evidence-based finding.
 Clean-room path: `make setup acquire db diagnostics week2 week3 extracts test lint
 typecheck`. All seeds in `src/hillstrom/config.py`; fixed splits via SQL hash
 manifests; Week 2 `metrics.json` verified bit-identical across reruns; freeze
-manifest pins code hashes. 140 tests, ruff and mypy clean. Traceability:
-`PLAN_COVERAGE.md` (every plan section mapped to code/test/artifact/status).
+manifest pins code hashes. 145 tests (143 passed; 2 expected-failure
+gate-coherence contracts per AMENDMENTS #3), ruff and mypy clean. Post-audit:
+independent audit and external review in `reports/internal_audit.md`; remediation
+in AMENDMENTS #3. Traceability: `PLAN_COVERAGE.md` (every plan section mapped to
+code/test/artifact/status).

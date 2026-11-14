@@ -8,8 +8,9 @@ list; **do not personalize** — targeting failed the prespecified evidence gate
 ## The decision
 
 1. **Launch Men's Email** as a uniform campaign.
-2. **Do not deploy** T-learner/X-learner targeting: it did not beat uniform sending
-   on held-out data with statistical confidence, and its score calibration failed.
+2. **Do not deploy** T-learner/X-learner targeting: neither model showed a resolved
+   held-out advantage over the capacity-constrained comparison policy, and both
+   score calibrations failed.
 3. **Do not launch Women's Email as the primary campaign** — it also beats no-email,
    but is dominated by Men's Email.
 
@@ -27,22 +28,28 @@ list; **do not personalize** — targeting failed the prespecified evidence gate
 
 ## Why not personalization
 
-The prespecified gate required personalized targeting to beat uniform sending on
-untouched data with a positive lower confidence bound, acceptable score calibration,
-and cost support. It failed three of seven criteria: the advantage over uniform was
-+$0.002 per customer with a confidence interval spanning zero, predicted-uplift
-scores did not calibrate to observed outcomes, and the lower bound cannot cover
-realistic campaign costs. The models looked strong on development data (a known
-overfitting pattern) and failed to generalize. **This refusal is a finding, not a
-gap**: spend-side heterogeneity was formally tested and not detected.
+The declared adoption criteria required personalized targeting to beat the
+capacity-constrained comparison policy — Men's Email sent to the top 10,000
+recipients ranked by T-learner CATE — on untouched data, with a positive lower
+confidence bound, acceptable score calibration, and cost support. **Neither learner
+cleared them**: the T-learner was −$0.018 per customer (CI −$0.247 to +$0.230) and
+the X-learner +$0.002 (CI −$0.249 to +$0.272) — both intervals span zero;
+predicted-uplift scores did not calibrate (Spearman 0.32–0.39 vs ≥ 0.50 required);
+and the lower bound cannot cover realistic campaign costs. The models looked strong
+on development data (a known overfitting pattern) and failed to generalize.
+**This refusal is a finding, not a gap**: spend-side heterogeneity was formally
+tested and not detected. (AMENDMENTS #3 documents a gate-protocol caveat — the gate
+selected the better of the two learners on held-out results — which does not affect
+this outcome: both learners fail independently.)
 
 ## Uncertainty and economics (assumptions, not observed profit)
 
 - The +$0.77 effect is below our declared $1.00 "clearly worth it" threshold;
   viability depends on margin and cost. Illustratively: at 30% margin and $0.10
-  per-email cost, capacity-constrained Men's Email nets ≈ $0.075 per contacted
-  customer; break-even cost is ≈ $0.29 per email at 30% margin. At margins below
-  ~10% with costs above ~$0.25, sending nothing is the better decision.
+  per-email cost, capacity-constrained Men's Email nets ≈ $0.075 per assigned
+  customer (≈ $0.19 per contacted recipient); break-even cost is ≈ $0.29 per email
+  at 30% margin. At margins below ~10% with costs above ~$0.25, sending nothing is
+  the better decision.
 - Men's-over-Women's superiority is significant but close (CI from +$0.03); a
   future experiment could re-test the gap.
 

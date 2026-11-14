@@ -6,8 +6,12 @@ Gate discipline (§15-§16):
 - policies and code are frozen (freeze manifest) BEFORE the evaluation set is
   read;
 - the evaluation set is read exactly once, in the evaluation phase;
-- the personalization gate is applied exactly per plan §19; failures are
-  reported as refusals, never weakened.
+- the personalization gate applies the plan §19 thresholds; failures are
+  reported as refusals, never weakened. (AMENDMENTS #3: post-audit review found
+  the gate selects the better of two learners on held-out results and applies
+  criteria across both — exploratory, not a clean single-candidate test; the
+  refusal is robust. Contract for the corrected protocol lives in
+  tests/test_gate_coherence.py.)
 
 Usage: ``python -m hillstrom.week3`` (or ``make week3``). Runtime ~10-15 min;
 the stability block refits learners on repeated development subsamples.
@@ -476,7 +480,8 @@ def _boot_indices(arm: np.ndarray):
 
 
 # ---------------------------------------------------------------------------
-# personalization gate (plan §19, applied verbatim)
+# personalization gate (plan §19 thresholds; see AMENDMENTS #3 for the
+# held-out-selection caveat documented in post-audit review)
 # ---------------------------------------------------------------------------
 
 

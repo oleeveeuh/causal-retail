@@ -10,9 +10,12 @@ A reproducible, plan-governed causal analysis of the MineThatData / IBM
 
 Status: **complete (Weeks 1–3).** Design validated; confirmatory contrasts
 estimated under the frozen plan; personalization evaluated on a single-use
-held-out split and **refused by the prespecified gate**; final recommendation:
-**uniform Men's Email campaign** (see `reports/final_decision_memo.md`). No
-published solutions were consulted at any point in this work.
+held-out split and **refused by the declared gate criteria** (AMENDMENTS #3
+documents a post-audit protocol caveat: the gate selected the better of two
+learners on held-out results — the refusal is robust because both learners fail
+independently); final recommendation: **uniform Men's Email campaign** (see
+`reports/final_decision_memo.md`). No published solutions were consulted at any
+point in this work.
 
 ## Repository map
 
@@ -29,7 +32,7 @@ published solutions were consulted at any point in this work.
 | `data/processed/` | Regenerated DuckDB database (not committed) |
 | `results/` | Machine-readable artifacts and figures |
 | `reports/` | Written reports (design validation, confirmatory analysis, decision memo) |
-| `dashboard/` | Tableau outputs (placeholder; built only in Week 3, compact and decision-oriented) |
+| `dashboard/` | Tableau workbook skeleton (`hillstrom_email_decision.twb`, authored from the extract contract; **rendering not validated** — no Tableau in the build environment) |
 
 ## Outcome hierarchy (per ANALYSIS_PLAN.md §5)
 
@@ -77,13 +80,17 @@ Environment: Python 3.11; all fixed seeds live in `src/hillstrom/config.py`
   recomputation agrees to machine precision.
 - **Week 3:** heterogeneity (none detectable for spend), T-/X-learner policies
   under a 10k-recipient capacity, single-use doubly-robust off-policy evaluation,
-  stability analysis, and the prespecified personalization gate — which
-  **failed** (held-out advantage +$0.002 with CI spanning zero; miscalibrated
-  uplift scores; cost criteria unmet), so personalization is refused and the
-  uniform **Men's Email** campaign is recommended. Cost sensitivity: break-even
-  cost ≈ $0.29/email at a 30% margin; no-email preferred only in low-margin,
-  high-cost scenarios. Final deliverables: technical report, one-page decision
-  memo, 7 contract-checked Tableau extracts with checksums, portfolio summary.
+  stability analysis, and the personalization gate — which
+  **failed** (T-learner −$0.018 and X-learner +$0.002 vs the comparison policy,
+  both CIs spanning zero; miscalibrated uplift scores; cost criteria unmet), so
+  deployment is refused and the uniform **Men's Email** campaign is recommended
+  (AMENDMENTS #3 documents gate protocol caveats found in post-audit review).
+  Cost sensitivity: break-even
+  cost ≈ $0.29/email at a 30% margin; no-email preferred in 17/48 scenarios,
+  always with contact cost ≥ $0.25 (12 at $0.50 across all margins tested,
+  5 at $0.25 with margins ≤ 0.30). Final deliverables: technical report, one-page
+  decision memo, 7 contract-checked Tableau extracts with checksums, Tableau
+  workbook skeleton, portfolio summary.
 
 ## Independence statement
 
