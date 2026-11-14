@@ -81,8 +81,10 @@ Environment: Python 3.11; all fixed seeds live in `src/hillstrom/config.py`
 - **Week 3:** heterogeneity (none detectable for spend), T-/X-learner policies
   under a 10k-recipient capacity, single-use doubly-robust off-policy evaluation,
   stability analysis, and the personalization gate — which
-  **failed** (T-learner −$0.018 and X-learner +$0.002 vs the comparison policy,
-  both CIs spanning zero; miscalibrated uplift scores; cost criteria unmet), so
+  **failed** (T-learner −$0.018 and X-learner +$0.002 vs the comparison policy —
+  Men's Email sent to the CATE-ranked top 10,000, itself a targeted
+  recipient-selection policy; both CIs spanning zero; miscalibrated uplift
+  scores; cost criteria unmet), so
   deployment is refused and the uniform **Men's Email** campaign is recommended
   (AMENDMENTS #3 documents gate protocol caveats found in post-audit review).
   Cost sensitivity: break-even

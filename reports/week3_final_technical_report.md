@@ -148,7 +148,7 @@ preferred policy is Mens-uniform or a learner policy in 31/48 scenarios; **no-em
 is preferred in 17/48**, always with contact cost ≥ $0.25 — 12 of them at $0.50
 (every margin tested), the other 5 at $0.25 with margins ≤ 0.30. At the central
 scenario (30% margin, $0.10 cost): Mens-uniform nets
-+$0.075/customer (10k capacity). Break-even for Mens-uniform: contact cost $0.29 at
++$0.074/customer (10k capacity). Break-even for Mens-uniform: contact cost $0.29 at
 30% margin, or margin 10.4% at $0.10 cost. Because learner and uniform differences
 are within noise, the **recommendation does not change across scenarios where any
 email is viable**: among viable campaigns, Mens-uniform is never meaningfully

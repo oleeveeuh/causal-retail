@@ -48,7 +48,7 @@ this outcome: both learners fail independently.)
 
 - The +$0.77 effect is below our declared $1.00 "clearly worth it" threshold;
   viability depends on margin and cost. Illustratively: at 30% margin and $0.10
-  per-email cost, capacity-constrained Men's Email nets ≈ $0.075 per assigned
+  per-email cost, capacity-constrained Men's Email nets ≈ $0.074 per assigned
   customer (≈ $0.19 per contacted recipient); break-even cost is ≈ $0.29 per email
   at 30% margin. At margins below ~10% with costs above ~$0.25, sending nothing is
   the better decision.
