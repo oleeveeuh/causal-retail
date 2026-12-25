@@ -3,8 +3,7 @@
 **Abstract.** I analyse the Hillstrom three-arm randomized email experiment
 (64,000 customers) under a predeclared analysis plan. Confirmatory ITT
 effects are estimated per arm; an uplift model is evaluated and refused for
-deployment because its targeting gains do not survive audit. The contribution
-is the decision procedure: estimation, uncertainty, and a documented refusal.
+deployment because its targeting gains do not survive audit. Most of the work is the decision procedure: estimation, uncertainty, and documenting why deployment was refused.
 
 
 A reproducible, plan-governed causal analysis of the MineThatData / IBM
