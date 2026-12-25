@@ -11,14 +11,14 @@ A reproducible, plan-governed causal analysis of the MineThatData / IBM
 **Women's Email**, or **No Email**), answering one business question:
 
 > Does sending either email produce enough incremental spend to justify
-> a campaign launch — and can personalized targeting beat the best
+> a campaign launch -- and can personalized targeting beat the best
 > uniform campaign?
 
 Status: **complete (Weeks 1–3).** Design validated; confirmatory contrasts
 estimated under the frozen plan; two frozen uplift learners evaluated on a
 single-use held-out split and **deployment refused** (AMENDMENTS #3 documents
 a post-audit protocol caveat: the gate selected the better of two learners on
-held-out results — the refusal is robust because both learners fail
+held-out results -- the refusal is robust because both learners fail
 independently); final recommendation: **uniform Men's Email campaign** (see
 `reports/final_decision_memo.md`). No published solutions were consulted at any
 point in this work.
@@ -38,13 +38,13 @@ point in this work.
 | `data/processed/` | Regenerated DuckDB database (not committed) |
 | `results/` | Machine-readable artifacts and figures |
 | `reports/` | Written reports (design validation, confirmatory analysis, decision memo) |
-| `dashboard/` | Tableau workbook skeleton (`hillstrom_email_decision.twb`, authored from the extract contract; **rendering not validated** — no Tableau in the build environment) |
+| `dashboard/` | Tableau workbook skeleton (`hillstrom_email_decision.twb`, authored from the extract contract; **rendering not validated** -- no Tableau in the build environment) |
 
 ## Outcome hierarchy (per ANALYSIS_PLAN.md §5)
 
 1. **Primary:** `spend` per assigned customer (mean dollars, two-week window,
    all assigned customers including zeros)
-2. **Key secondary:** `visit` site-return rate (not "retention" — that term is
+2. **Key secondary:** `visit` site-return rate (not "retention" -- that term is
    reserved for unobserved long-run behavior)
 3. **Secondary:** `conversion` repeat-purchase rate
 4. Descriptive mechanism metrics condition on post-treatment behavior and never
@@ -79,15 +79,15 @@ Environment: Python 3.11; all fixed seeds live in `src/hillstrom/config.py`
   layer with contract checks, frozen 60/40 treatment-stratified policy split,
   randomization diagnostics (all clean), unit-tested statistical utilities.
 - **Week 2:** confirmatory analysis. Both emails increase two-week spend per
-  assigned customer — Men's Email +$0.77/customer (95% CI +$0.49…+$1.05, Holm
+  assigned customer -- Men's Email +$0.77/customer (95% CI +$0.49…+$1.05, Holm
   p < 0.0001), Women's Email +$0.42 (Holm p = 0.002); Men's over Women's +$0.35
   (Holm p = 0.031). Calibration (2,000 A/A splits), falsification, negative
   controls, bootstrap, and randomization inference all pass; independent
   recomputation agrees to machine precision.
 - **Week 3:** heterogeneity (none detectable for spend), T-/X-learner policies
   under a 10k-recipient capacity, single-use doubly-robust off-policy evaluation,
-  stability analysis, and the personalization gate — which
-  **failed** (T-learner −$0.018 and X-learner +$0.002 vs the comparison policy —
+  stability analysis, and the personalization gate -- which
+  **failed** (T-learner −$0.018 and X-learner +$0.002 vs the comparison policy --
   Men's Email sent to the CATE-ranked top 10,000, itself a targeted
   recipient-selection policy; both CIs spanning zero; miscalibrated uplift
   scores; cost criteria unmet), so
