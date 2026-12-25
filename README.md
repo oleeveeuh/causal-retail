@@ -5,6 +5,14 @@
 effects are estimated per arm; an uplift model is evaluated and refused for
 deployment because its targeting gains do not survive audit. Most of the work is the decision procedure: estimation, uncertainty, and documenting why deployment was refused.
 
+## Contents
+
+- [Repository map](#repository-map)
+- [Outcome hierarchy (per ANALYSIS_PLAN.md §5)](#outcome-hierarchy-per-analysis_planmd-5)
+- [Reproduction](#reproduction)
+- [Current status](#current-status)
+- [Independence statement](#independence-statement)
+
 
 A reproducible, plan-governed causal analysis of the MineThatData / IBM
 "Email Analytics" experiment (64,000 customers randomized to **Men's Email**,
